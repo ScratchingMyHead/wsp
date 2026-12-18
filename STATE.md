@@ -142,6 +142,32 @@ weights, starting read-only validation, then real edits. Full plan in
     (the edit→restart→observe loop is already the established workflow);
     or (C) hybrid: start (B) now, propose (A) only if diagnosis calls for a
     directional edit. Assistant recommendation: (C).
+- [x] DECISION 2026-12-19: user chose (A) engine mod now.
+- [x] ENGINE LP PATCH 2026-12-19 (built + unit-tested, NOT yet live):
+  strata-poly now emits "LP <logprob> id:lp ..." after each T line when the
+  request carries logprobs=K (server sends it; server already parses it into
+  OpenAI logprobs entries — zero server changes needed). main.cpp only:
+  lp_line() (raw-model logprobs, min-heap top-K, verified vs brute force),
+  parse_gen logprobs=K, pick() computes the line, T-callback + RESUME path
+  print it in one flush, reads_logits forced on for such requests.
+  Build: cmake --build ~/polystrata/build-debug --target strata-poly (only
+  main.cpp recompiled). SWAP PLAN (after baseline finishes): backup
+  engine-poly-readdbg/strata-poly → .pre-lp, copy build-debug/strata-poly
+  over it, restart-model.sh, live-test logprobs=true, compare behavior.
+  NOT committed in polystrata repo yet (their WIP phase15 engine.cpp diff
+  stays untouched; commit main.cpp after live verification).
+- [~] BASELINE RUNNING 2026-12-19 (user: benchmarks before any changes):
+  tools/bench_quality.py — Astra's mathqa scoring (ported, tools/
+  mathqa_port.py) + loop/dup8 pathology metrics; greedy temp 0, max_tokens
+  4096 (= Astra's dev protocol), thinking on (server default).
+  Suite: GSM8K-train 100 + MATH-train 60 (seed 20261219, ids in manifest),
+  AIME deferred. 160 problems, resumable (results.jsonl).
+  state/baseline-v1/: manifest.json (binary md5 + weights sha256 frozen),
+  results.jsonl, summary.json at end. Run log: state/baseline-v1-run.log.
+  UNCONTENDED speed ~80 tok/s → expect ~30-90 min. Assistant is SLOW while
+  it runs (requests serialize behind it) — by design; kill/restart is safe
+  (resume). After it: swap engine binary, restart, re-run a frozen 30-problem
+  subset to verify the engine change is behavior-neutral, THEN Phase 3.
 - [ ] Phase 3: read-only validation (read my own weights, predict behavior).
       NOTE: no second instance allowed. Ground-truth channel undecided — querying the
       LIVE server via curl from a shell may deadlock (engine busy with my turn) —

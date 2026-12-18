@@ -1,0 +1,26 @@
+4 problems, 0 done, 4 to run
+[1/4] gsm8k_train_2939 equiv=True num=True finish=stop toks=169 30.9s dup8=0.0
+[2/4] gsm8k_train_3222 equiv=True num=True finish=stop toks=275 59.5s dup8=0.0
+[3/4] gsm8k_train_6750 equiv=True num=True finish=stop toks=201 59.4s dup8=0.0
+[4/4] gsm8k_train_1127 equiv=True num=True finish=stop toks=259 82.6s dup8=0.0
+{
+ "gsm8k": {
+  "n": 4,
+  "acc_equiv": 1.0,
+  "acc_numeric": 1.0,
+  "no_boxed": 0.0,
+  "cut_share": 0.0,
+  "mean_completion_tokens": 226.0,
+  "loop_end_share": 0.0,
+  "mean_dup8_tail": 0.0
+ },
+ "overall": {
+  "n": 4,
+  "errors": 0,
+  "acc_equiv": 1.0,
+  "acc_numeric": 1.0,
+  "cut_share": 0.0,
+  "mean_completion_tokens": 226.0,
+  "total_seconds": 232.4
+ }
+}
