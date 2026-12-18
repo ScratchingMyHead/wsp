@@ -1,0 +1,10 @@
+# Large / regenerable — connection is slow, keep the repo light
+traces/
+state/spectra/
+state/spatial-stats.jsonl
+
+# Build artifacts
+tools/c_roundtrip
+tools/__pycache__/
+*.o
+*.so

@@ -1,0 +1,22 @@
+2026-12-19 11:08:09 | START | restart requested (dry_run=1)
+2026-12-19 11:08:09 | FIND | server pids: 3664 
+2026-12-19 11:08:09 | DRYRUN | done, nothing killed
+2026-12-19 11:08:42 | START | restart requested (dry_run=0)
+2026-12-19 11:08:42 | FIND | server pids: 3664 
+2026-12-19 11:08:48 | KILLED | server terminated, port 8080 free (extra ~0s)
+2026-12-19 11:08:48 | GPU | vram used=1MiB after ~0s
+2026-12-19 11:08:48 | LAUNCHED | run-image.sh started
+2026-12-19 11:09:43 | UP | model serving on port 8080 after 55s
+2026-12-19 11:14:04 | START | restart requested (dry_run=1)
+2026-12-19 11:14:04 | FIND | server pids: 613031 
+2026-12-19 11:14:04 | DRYRUN | done, nothing killed
+2026-12-19 11:15:27 | START | restart requested (dry_run=0)
+2026-12-19 11:15:27 | FIND | server pids: 613031 
+2026-12-19 11:15:30 | KILLED | server terminated, port 8080 free (extra ~0s)
+2026-12-19 11:15:30 | DONE | --kill-only: model terminated, not relaunched
+2026-12-19 11:20:35 | START | restart requested (dry_run=0)
+2026-12-19 11:20:35 | FIND | server pids: 617597 
+2026-12-19 11:20:39 | KILLED | server terminated, port 8080 free (extra ~0s)
+2026-12-19 11:20:39 | GPU | vram used=1MiB after ~0s
+2026-12-19 11:20:40 | LAUNCHED | run-image.sh started in tmux wsp-model:model
+2026-12-19 11:21:35 | UP | model serving on port 8080 after 56s

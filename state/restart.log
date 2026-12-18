@@ -1,0 +1,201 @@
+[2026-12-19 11:08:09] detaching and re-executing
+[2026-12-19 11:08:09] PHASE START: restart requested (dry_run=1)
+[2026-12-19 11:08:09] PHASE FIND: server pids: 3664 
+--- pid 3664 ---
+    PID    PPID    PGID     ELAPSED CMD
+   3664    3172    3664  1-03:49:16 ./terminal/.venv/bin/python ./terminal/serve/server.py --engine strata --config ./terminal/strata-qwen4-ud-q6_k_xl.json --port 8080
+    PID    PPID    PGID     ELAPSED CMD
+   3685    3664    3685  1-03:49:15 /home/rj/polystrata/terminal/engine-poly/strata-vision --mmproj /home/rj/models/Qwen4-35B-A3B-UD-Q6_K_XL/mmproj-BF16.gguf --model /home/rj/models/Qwen4-35B-A3B-UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf --gpu --max-tokens 1024
+    PID    PPID    PGID     ELAPSED CMD
+   3819    3664    3819  1-03:49:12 /home/rj/polystrata/terminal/engine-poly-readdbg/strata-poly --serve --model /home/rj/models/Qwen4-35B-A3B-UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf --max-context 262144 --expert-profile /home/rj/PolyStrata-data/packs/qwen4-ud-q6_k_xl/expert-profile.txt
+[2026-12-19 11:08:09] PHASE DRYRUN: done, nothing killed
+[2026-12-19 11:08:42] detaching and re-executing
+[2026-12-19 11:08:42] PHASE START: restart requested (dry_run=0)
+[2026-12-19 11:08:42] PHASE FIND: server pids: 3664 
+[2026-12-19 11:08:42] sending TERM to pgids: 3664 and pids:3664
+[2026-12-19 11:08:48] port closed / processes gone after ~5s
+[2026-12-19 11:08:48] PHASE KILLED: server terminated, port 8080 free (extra ~0s)
+[2026-12-19 11:08:48] PHASE GPU: vram used=1MiB after ~0s
+[2026-12-19 11:08:48] launching /home/rj/polystrata/run-image.sh (detached)
+[2026-12-19 11:08:48] PHASE LAUNCHED: run-image.sh started
+the vision encoder starts with the first picture (elastic) ...
+[strata] the vision section's "elastic" does not start a GPU encoder on demand with strata-poly: the encoder starts with the model (an encoder on the CPU starts with the first picture)
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] still starting (20 s) - please wait ...
+[strata] still starting (40 s) - please wait ...
+[strata] warm start: reading the 3731-token prompt start kept last time
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 262144 tokens, images on)
+       Monitor: http://127.0.0.1:8080/ in a browser; close this window to stop the model
+[strata] warm start: read 3731 tokens in 1.8 s
+[strata] warm start: the kept prompt start is not pinned from strata-qwen4-ud-q6_k_xl.warm-start-877a20ade398af85.bin (the folder of the file: No such file or directory)
+[2026-12-19 11:09:43] PHASE UP: model serving on port 8080 after 55s
+[2026-12-19 11:09:43] server log tail:
+read-dbg: QSA GPU 3730 tok: score 2.2 ms/20  topk 1.4 ms/20  attend 45.8 ms/20  sum 49.5 ms
+read-dbg: read() 3730 tok in 1627 ms majflt+36898 disk+238MiB | staged 8 ms: pool=0 map=0 file=0 mirror=3009 rest=0
+read-dbg: read() moe: route_wait 920 ms, stage_wait 0 ms, cpu 0 ms | htod 7404 MiB in 6018 ups (4552 MiB/s over the read) | exp gpu=0 cpu=0 cache=923612 stage=269988 swap=0 ahead=0/0 defer=0 tail=0 tmac=0 | sel 0 ms, moe_total 0 ms
+strata serve: prompt 3731 tokens = 0 reused + 3731 read in 1771 ms (2107.1 tok/s), 1 generated in 1 ms (858.8 tok/s)
+strata-poly: session save terminal/strata-qwen4-ud-q6_k_xl.warm-start-877a20ade398af85.bin: the folder of the file: No such file or directory
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 5,329 of 96,867 tokens, 2 s so far
+[strata] reading the prompt: 6,927 of 96,867 tokens, 7 s so far
+[strata] reading the prompt: 13,321 of 96,867 tokens, 9 s so far
+[strata] reading the prompt: 19,715 of 96,867 tokens, 10 s so far
+[strata] reading the prompt: 26,109 of 96,867 tokens, 12 s so far
+[strata] reading the prompt: 32,502 of 96,867 tokens, 14 s so far
+[strata] reading the prompt: 38,896 of 96,867 tokens, 16 s so far
+[strata] reading the prompt: 45,290 of 96,867 tokens, 17 s so far
+[strata] reading the prompt: 51,684 of 96,867 tokens, 19 s so far
+[strata] reading the prompt: 54,881 of 96,867 tokens, 20 s so far
+[strata] reading the prompt: 61,274 of 96,867 tokens, 22 s so far
+[strata] reading the prompt: 64,471 of 96,867 tokens, 23 s so far
+[strata] reading the prompt: 67,668 of 96,867 tokens, 24 s so far
+[strata] reading the prompt: 70,613 of 96,867 tokens, 27 s so far
+[strata] reading the prompt: 74,652 of 96,867 tokens, 28 s so far
+[strata] reading the prompt: 78,691 of 96,867 tokens, 30 s so far
+[strata] reading the prompt: 82,729 of 96,867 tokens, 31 s so far
+[strata] reading the prompt: 86,768 of 96,867 tokens, 32 s so far
+[strata] reading the prompt: 90,807 of 96,867 tokens, 33 s so far
+[strata] reading the prompt: 94,173 of 96,867 tokens, 35 s so far
+[strata] reading the prompt: 96,867 of 96,867 tokens, 36 s so far
+[strata] thinking: 124 of budget 24576 (max 32768) tokens, 123.4 tok/s, 37 s
+[strata] thinking: 240 of budget 24576 (max 32768) tokens, 119.1 tok/s, 38 s
+[strata] done: 326 tokens in 39 s (117.0 tok/s) (stop, cancel=False), expert cache 96.8% hit
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 54 of budget 24576 (max 32768) tokens, 102.6 tok/s, 1 s
+[strata] thinking: 171 of budget 24576 (max 32768) tokens, 111.4 tok/s, 2 s
+[strata] thinking: 283 of budget 24576 (max 32768) tokens, 111.4 tok/s, 3 s
+[strata] thinking: 400 of budget 24576 (max 32768) tokens, 112.7 tok/s, 4 s
+[strata] thinking: 507 of budget 24576 (max 32768) tokens, 111.3 tok/s, 5 s
+[strata] thinking: 614 of budget 24576 (max 32768) tokens, 110.1 tok/s, 6 s
+[strata] thinking: 731 of budget 24576 (max 32768) tokens, 111.2 tok/s, 7 s
+[strata] thinking: 836 of budget 24576 (max 32768) tokens, 110.2 tok/s, 8 s
+[strata] thinking: 954 of budget 24576 (max 32768) tokens, 111.1 tok/s, 9 s
+[strata] thinking: 1066 of budget 24576 (max 32768) tokens, 111.0 tok/s, 10 s
+[strata] thinking: 1170 of budget 24576 (max 32768) tokens, 110.3 tok/s, 11 s
+[strata] thinking: 1280 of budget 24576 (max 32768) tokens, 110.2 tok/s, 12 s
+[strata] thinking: 1376 of budget 24576 (max 32768) tokens, 109.0 tok/s, 13 s
+[strata] thinking: 1488 of budget 24576 (max 32768) tokens, 109.1 tok/s, 14 s
+[strata] thinking: 1607 of budget 24576 (max 32768) tokens, 109.8 tok/s, 15 s
+[strata] thinking: 1730 of budget 24576 (max 32768) tokens, 110.6 tok/s, 16 s
+[strata] thinking: 1835 of budget 24576 (max 32768) tokens, 110.2 tok/s, 17 s
+[strata] thinking: 1968 of budget 24576 (max 32768) tokens, 111.3 tok/s, 18 s
+[strata] thinking: 2080 of budget 24576 (max 32768) tokens, 111.3 tok/s, 19 s
+[strata] thinking: 2204 of budget 24576 (max 32768) tokens, 112.0 tok/s, 20 s
+[strata] thinking: 2320 of budget 24576 (max 32768) tokens, 112.1 tok/s, 21 s
+[strata] thinking: 2440 of budget 24576 (max 32768) tokens, 112.3 tok/s, 22 s
+[strata] thinking: 2551 of budget 24576 (max 32768) tokens, 112.2 tok/s, 23 s
+[strata] thinking: 2669 of budget 24576 (max 32768) tokens, 112.4 tok/s, 24 s
+[strata] thinking: 2775 of budget 24576 (max 32768) tokens, 112.2 tok/s, 25 s
+[strata] thinking: 2901 of budget 24576 (max 32768) tokens, 112.7 tok/s, 26 s
+[strata] thinking: 3033 of budget 24576 (max 32768) tokens, 113.4 tok/s, 27 s
+[strata] thinking: 3155 of budget 24576 (max 32768) tokens, 113.6 tok/s, 28 s
+[strata] answering: 3245 of max 32768 tokens, 112.7 tok/s, 29 s
+[strata] done: 3318 tokens in 30 s (112.7 tok/s) (stop, cancel=False), expert cache 97.3% hit
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 60 of budget 24576 (max 32768) tokens, 99.6 tok/s, 1 s
+[strata] thinking: 165 of budget 24576 (max 32768) tokens, 102.9 tok/s, 2 s
+[strata] thinking: 288 of budget 24576 (max 32768) tokens, 110.2 tok/s, 3 s
+[strata] thinking: 397 of budget 24576 (max 32768) tokens, 109.5 tok/s, 4 s
+[strata] thinking: 512 of budget 24576 (max 32768) tokens, 110.3 tok/s, 5 s
+[strata] thinking: 623 of budget 24576 (max 32768) tokens, 110.2 tok/s, 6 s
+[strata] thinking: 736 of budget 24576 (max 32768) tokens, 110.4 tok/s, 7 s
+[strata] thinking: 864 of budget 24576 (max 32768) tokens, 112.6 tok/s, 8 s
+[strata] thinking: 979 of budget 24576 (max 32768) tokens, 112.8 tok/s, 9 s
+[strata] thinking: 1080 of budget 24576 (max 32768) tokens, 111.5 tok/s, 10 s
+[strata] answering: 1181 of max 32768 tokens, 110.5 tok/s, 11 s
+[strata] writing a tool call: edit: 1302 of max 32768 tokens, 111.3 tok/s, 12 s
+[strata] writing a tool call: edit: 1441 of max 32768 tokens, 113.3 tok/s, 13 s
+[strata] done: 1597 tokens in 14 s (117.9 tok/s) (stop, cancel=False), expert cache 96.4% hit
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 35 of budget 24576 (max 32768) tokens, 124.9 tok/s, 1 s
+[strata] tool call complete: 174 of max 32768 tokens, 134.4 tok/s, 2 s
+[strata] writing a tool call: edit: 322 of max 32768 tokens, 139.5 tok/s, 3 s
+[strata] writing a tool call: edit: 479 of max 32768 tokens, 144.1 tok/s, 4 s
+[strata] writing a tool call: edit: 666 of max 32768 tokens, 153.3 tok/s, 5 s
+[strata] writing a tool call: edit: 807 of max 32768 tokens, 150.9 tok/s, 6 s
+[strata] done: 831 tokens in 6 s (152.4 tok/s) (stop, cancel=False), expert cache 95.4% hit
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: shell: 70 of max 32768 tokens, 100.1 tok/s, 1 s
+[strata] writing a tool call: edit: 205 of max 32768 tokens, 119.7 tok/s, 2 s
+[strata] writing a tool call: edit: 325 of max 32768 tokens, 119.3 tok/s, 3 s
+[strata] done: 435 tokens in 4 s (135.1 tok/s) (stop, cancel=False), expert cache 94.9% hit
+[2026-12-19 11:14:04] detaching and re-executing
+[2026-12-19 11:14:04] PHASE START: restart requested (dry_run=1)
+[2026-12-19 11:14:04] PHASE FIND: server pids: 613031 
+--- pid 613031 ---
+    PID    PPID    PGID     ELAPSED CMD
+ 613031  613030  613031       05:16 ./terminal/.venv/bin/python ./terminal/serve/server.py --engine strata --config ./terminal/strata-qwen4-ud-q6_k_xl.json --port 8080
+    PID    PPID    PGID     ELAPSED CMD
+ 613043  613031  613043       05:15 /home/rj/polystrata/terminal/engine-poly/strata-vision --mmproj /home/rj/models/Qwen4-35B-A3B-UD-Q6_K_XL/mmproj-BF16.gguf --model /home/rj/models/Qwen4-35B-A3B-UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf --gpu --max-tokens 1024
+    PID    PPID    PGID     ELAPSED CMD
+ 613072  613031  613072       05:13 /home/rj/polystrata/terminal/engine-poly-readdbg/strata-poly --serve --model /home/rj/models/Qwen4-35B-A3B-UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf --max-context 262144 --expert-profile /home/rj/PolyStrata-data/packs/qwen4-ud-q6_k_xl/expert-profile.txt
+[2026-12-19 11:14:04] PHASE DRYRUN: done, nothing killed
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 73 of budget 24576 (max 32768) tokens, 115.8 tok/s, 1 s
+[strata] thinking: 197 of budget 24576 (max 32768) tokens, 120.2 tok/s, 2 s
+[strata] thinking: 306 of budget 24576 (max 32768) tokens, 115.7 tok/s, 3 s
+[strata] thinking: 418 of budget 24576 (max 32768) tokens, 114.6 tok/s, 4 s
+[strata] answering: 548 of max 32768 tokens, 117.7 tok/s, 5 s
+[strata] answering: 677 of max 32768 tokens, 119.7 tok/s, 6 s
+[strata] answering: 797 of max 32768 tokens, 119.7 tok/s, 7 s
+[strata] done: 809 tokens in 7 s (119.6 tok/s) (stop, cancel=False), expert cache 96.7% hit
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 110 of budget 24576 (max 32768) tokens, 130.5 tok/s, 1 s
+[strata] thinking: 224 of budget 24576 (max 32768) tokens, 120.8 tok/s, 2 s
+[strata] thinking: 343 of budget 24576 (max 32768) tokens, 119.9 tok/s, 3 s
+[strata] writing a tool call: skill: 454 of max 32768 tokens, 117.0 tok/s, 4 s
+[strata] done: 471 tokens in 4 s (117.8 tok/s) (stop, cancel=False), expert cache 97.0% hit
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 28 of budget 24576 (max 32768) tokens, 100.0 tok/s, 1 s
+[strata] thinking: 148 of budget 24576 (max 32768) tokens, 114.2 tok/s, 2 s
+[strata] thinking: 258 of budget 24576 (max 32768) tokens, 111.9 tok/s, 3 s
+[strata] thinking: 371 of budget 24576 (max 32768) tokens, 111.8 tok/s, 4 s
+[strata] thinking: 487 of budget 24576 (max 32768) tokens, 112.7 tok/s, 5 s
+[strata] thinking: 606 of budget 24576 (max 32768) tokens, 113.4 tok/s, 6 s
+[strata] answering: 704 of max 32768 tokens, 109.0 tok/s, 7 s
+[strata] done: 797 tokens in 8 s (108.4 tok/s) (stop, cancel=False), expert cache 96.1% hit
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 68 of budget 24576 (max 32768) tokens, 109.7 tok/s, 1 s
+[strata] thinking: 176 of budget 24576 (max 32768) tokens, 108.5 tok/s, 2 s
+[strata] thinking: 280 of budget 24576 (max 32768) tokens, 106.2 tok/s, 3 s
+[strata] done: 385 tokens in 4 s (106.2 tok/s) (stop, cancel=False), expert cache 96.5% hit
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 82 of budget 24576 (max 32768) tokens, 90.6 tok/s, 1 s
+[strata] done: 193 tokens in 2 s (104.5 tok/s) (stop, cancel=False), expert cache 96.9% hit
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 45 tokens in 1 s (111.0 tok/s) (disconnect, cancel=True), expert cache 95.4% hit
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 67 of budget 24576 (max 32768) tokens, 101.1 tok/s, 1 s
+[strata] answering: 167 of max 32768 tokens, 99.5 tok/s, 2 s
+[strata] done: 220 tokens in 2 s (103.7 tok/s) (stop, cancel=False), expert cache 97.3% hit
+[2026-12-19 11:15:27] detaching and re-executing
+[2026-12-19 11:15:27] PHASE START: restart requested (dry_run=0)
+[2026-12-19 11:15:27] PHASE FIND: server pids: 613031 
+[2026-12-19 11:15:27] sending TERM to pgids: 613031 and pids:613031
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] thinking limited to 24576 of max_tokens 32768 so the answer has room ("answer_room": false in the config turns this off)
+[strata] this instance is draining; retry against the next instance. The usual cause is running out of RAM: Linux then ends the biggest program (check: sudo dmesg | grep -i -E 'killed process|out of memory'); Windows slows down instead. Close other programs or use a smaller model (Q2_0 / IQ2_XS). The next request starts the engine again. Its log: /home/rj/polystrata/terminal/strata-qwen4-ud-q6_k_xl.log
+[strata] done: 32 tokens in 1 s (108.1 tok/s) (error, cancel=False), expert cache 97.5% hit
+[strata] stopped
+[2026-12-19 11:15:30] port closed / processes gone after ~3s
+[2026-12-19 11:15:30] PHASE KILLED: server terminated, port 8080 free (extra ~0s)
+[2026-12-19 11:15:30] PHASE DONE: --kill-only: model terminated, not relaunched
+[2026-12-19 11:20:35] detaching and re-executing
+[2026-12-19 11:20:35] PHASE START: restart requested (dry_run=0)
+[2026-12-19 11:20:35] PHASE FIND: server pids: 617597 
+[2026-12-19 11:20:35] sending TERM to pgids: 617597 and pids:617597
+[2026-12-19 11:20:39] port closed / processes gone after ~3s
+[2026-12-19 11:20:39] PHASE KILLED: server terminated, port 8080 free (extra ~0s)
+[2026-12-19 11:20:39] PHASE GPU: vram used=1MiB after ~0s
+[2026-12-19 11:20:39] relaunching inside tmux wsp-model:model
+[2026-12-19 11:20:40] PHASE LAUNCHED: run-image.sh started in tmux wsp-model:model
+[2026-12-19 11:21:35] PHASE UP: model serving on port 8080 after 56s
+[2026-12-19 11:21:35] server log tail:
+strata-poly: the 3802 experts outside VRAM in 9.5 GiB of pinned memory in 14.9 s
+strata-poly: loaded in 51.7 s; 7234 of 10496 routed experts in VRAM (17.4 GiB), 8 CPU threads
+strata-poly: ready for requests (context 262144); an engine that waits for one uses no CPU
+read-dbg: widen_stage 1.0 ms majflt+17 disk+0MiB
+read-dbg: inline turn il=1 504 ms majflt+36437 disk+151MiB

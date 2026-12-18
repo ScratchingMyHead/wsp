@@ -1,0 +1,25 @@
+{
+ "path": "/home/rj/models/Qwen4-35B-A3B-UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+ "version": 3,
+ "tensor_count": 1,
+ "header_end": 173,
+ "data_start": 192,
+ "metadata": {
+  "split.no": 1,
+  "split.count": 2,
+  "split.tensors.count": 912
+ },
+ "tensors": [
+  {
+   "name": "per_layer_token_embd.weight",
+   "dims": [
+    128,
+    160003584
+   ],
+   "type": 8,
+   "type_name": "Q8_0",
+   "offset": 0,
+   "bytes": 21760487424
+  }
+ ]
+}

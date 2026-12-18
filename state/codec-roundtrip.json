@@ -1,0 +1,184 @@
+[
+ {
+  "tensor": "synth_gaussian",
+  "type": "Q6_K",
+  "n_bytes": 215040,
+  "status": "6729/215040 bytes differ (3.1292%)",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "synth_gaussian",
+  "type": "Q8_0",
+  "n_bytes": 278528,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "synth_spiky",
+  "type": "Q6_K",
+  "n_bytes": 215040,
+  "status": "3729/215040 bytes differ (1.7341%)",
+  "max_float_err": 0.006685733795166016
+ },
+ {
+  "tensor": "synth_spiky",
+  "type": "Q8_0",
+  "n_bytes": 278528,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "synth_zeros",
+  "type": "Q6_K",
+  "n_bytes": 215040,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "synth_zeros",
+  "type": "Q8_0",
+  "n_bytes": 278528,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.0.ffn_gate_inp_shexp.weight",
+  "type": "F32",
+  "n_bytes": 8192,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.0.hc_attn_norm.weight",
+  "type": "F32",
+  "n_bytes": 32768,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.0.hc_ffn_norm.weight",
+  "type": "F32",
+  "n_bytes": 32768,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.0.ssm_beta_alpha.weight",
+  "type": "Q8_0",
+  "n_bytes": 139264,
+  "status": "4178/139264 bytes differ (3.0001%)",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.1.ple_conv1d.weight",
+  "type": "F16",
+  "n_bytes": 65536,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.1.ssm_beta_alpha.weight",
+  "type": "Q8_0",
+  "n_bytes": 139264,
+  "status": "2024/139264 bytes differ (1.4534%)",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.10.ssm_beta_alpha.weight",
+  "type": "Q8_0",
+  "n_bytes": 139264,
+  "status": "3874/139264 bytes differ (2.7818%)",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.11.indexer.k_proj.weight",
+  "type": "BF16",
+  "n_bytes": 524288,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.15.indexer.k_proj.weight",
+  "type": "BF16",
+  "n_bytes": 524288,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.19.indexer.k_proj.weight",
+  "type": "BF16",
+  "n_bytes": 524288,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.0.ssm_a",
+  "type": "F32",
+  "n_bytes": 128,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.0.ffn_gate_inp.weight [first 2097152 B]",
+  "type": "F32",
+  "n_bytes": 2097152,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.3.attn_q.weight [first 8388582 B]",
+  "type": "Q8_0",
+  "n_bytes": 8388582,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "token_embd.weight [first 8388582 B]",
+  "type": "Q8_0",
+  "n_bytes": 8388582,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "output.weight [first 8388582 B]",
+  "type": "Q8_0",
+  "n_bytes": 8388582,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.0.attn_qkv_gate.weight [first 8388582 B]",
+  "type": "Q8_0",
+  "n_bytes": 8388582,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.0.ssm_conv1d.weight",
+  "type": "F32",
+  "n_bytes": 131072,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ },
+ {
+  "tensor": "blk.0.ffn_gate_exps.weight [first 8M]",
+  "type": "Q6_K",
+  "n_bytes": 8388450,
+  "status": "193520/8388450 bytes differ (2.3070%)",
+  "max_float_err": 0.002288818359375
+ },
+ {
+  "tensor": "blk.0.ffn_down_exps.weight [first 8M]",
+  "type": "Q6_K",
+  "n_bytes": 8388450,
+  "status": "181495/8388450 bytes differ (2.1636%)",
+  "max_float_err": 0.005340576171875
+ },
+ {
+  "tensor": "blk.40.ffn_gate_exps.weight [first 8M]",
+  "type": "Q8_0",
+  "n_bytes": 8388582,
+  "status": "EXACT",
+  "max_float_err": 0.0
+ }
+]

@@ -1,0 +1,157 @@
+# WSP Project State
+
+Last updated: 2026-12-19 (read this first if you are the model resuming after a restart)
+
+## Mission
+Instil Qwen4-35B-A3B (me) with weight-space programming ability: read/write my own
+weights, starting read-only validation, then real edits. Full plan in
+/home/rj/su/wsp/PLAN.md (this file is the live state).
+
+## Hard constraints (from the user, 2026-12-19)
+- I may modify the WORKING weights at /home/rj/models/Qwen4-35B-A3B-UD-Q6_K_XL/
+  directly. The user keeps an HDD copy as the restore point.
+- NEVER try to run a second model instance — no spare resources. The only way to
+  test a weight change is: edit -> restart-model.sh -> see how I behave.
+- Do not stop the server except via ~/su/wsp/restart-model.sh (it detaches and
+  relaunches; opencode retries and should reconnect).
+- If opencode's retry gives up after a restart, the user may inject via the API.
+
+## Hosting & restart arrangement (established 2026-12-19)
+- The model now runs in **tmux session `wsp-model`, window `model`** — a visible
+  gnome-terminal the user can watch and control. Server PID 617597 (user-started
+  via ~/polystrata/run-image.sh in that pane, ~11:20).
+- `~/su/wsp/restart-model.sh` (modes: default kill+relaunch, `--dry-run`,
+  `--kill-only`): kills the server by process pattern (works no matter what
+  launched it), waits for VRAM to free, then relaunches via
+  `tmux send-keys -t wsp-model:model "cd /home/rj/polystrata && ./run-image.sh"`.
+  Falls back to detached launch if the tmux session is missing. Status timeline
+  in state/restart-status.txt; details in state/restart.log.
+- **From the model's perspective a restart is seamless**: generation pauses while
+  the model is down (~55-60s) and resumes in the same turn. Do NOT end the
+  response after triggering a restart — just carry on working.
+- Rehearsal numbers (2026-12-19 11:08, detached era): kill ~6s, VRAM freed
+  instantly, UP in 55s; opencode reconnected fine. tmux launch path verified by
+  target resolution + send-keys scratch test (11:22); first real tmux restart
+  was user-manual.
+- **tmux-hosted restart fully verified 2026-12-19 11:20**: kill 4s, launched in
+  wsp-model:model, UP in 56s, server PPID = tmux pane shell, API loaded, session
+  resumed seamlessly. Restart infra: DONE.
+- Manual flow (user): `tmux attach -t wsp-model`, then `~/polystrata/run-image.sh`.
+- NEVER start a second model instance (single 3090, no spare resources).
+
+## Key facts
+- Model: Qwen4-35B-A3B-UD-Q6_K_XL, GGUF, 2 shards:
+  - 00001-of-00002: 30,450,999,392 bytes (mtime Dec 7 16:56)
+  - 00002-of-00002: 21,760,487,616 bytes (mtime Dec 10 09:45)
+  - mmproj-BF16.gguf: 902,822,144 bytes
+- Server: ~/polystrata/run-image.sh -> terminal/serve/server.py --engine strata,
+  config terminal/strata-qwen4-ud-q6_k_xl.json, port 8080. No systemd.
+  Children: engine-poly/strata-vision, engine-poly-readdbg/strata-poly.
+- Restart script: ~/su/wsp/restart-model.sh (self-detaching; --dry-run available;
+  status timeline in state/restart-status.txt, log in state/restart.log)
+- Disk: 218 GB free as of 2026-12-19. RAM 30 GB total (~13 free) — no full
+  page-cache warm possible for 52 GB model.
+- Weights are QUANTIZED (UD dynamic mix: Q6_K/Q8_0/BF16). Editing = parse GGUF ->
+  dequantize target tensors -> edit -> requantize -> write back. Round-trip error
+  budget must be established before any real edit (Phase 2).
+
+## Research assets
+- Traces: ~/su/wsp/traces/lm_understand-logs (clone of RikiyaT/lm_understand-logs,
+  CC BY 4.0; exp8_math = the Qwen3.5-0.8B loop-fix trace + exact weight diffs).
+  Clone status: check state/clone.log / the directory.
+- Papers read: Sparks of WSP blog (MIT), Self-WSP 2611.28833, SELFWRITE 2611.29513,
+  LM-rewrite-own-weights 2611.21885, WeightBench 2611.18553, Tool-use/reasoning key
+  2612.27474, WSP-doesnt-need-transformers 2611.22055.
+
+## Phase status
+- [x] Phase 0 (partial): traces cloning; research done.
+- [x] Phase 1: DONE. Dress rehearsal 2026-12-19 11:08: kill ~6s, VRAM freed
+      instantly, model UP in 55s, opencode reconnected fine (user confirmed).
+      Now tmux-based: model will live in tmux session `wsp-model`, window
+      `model` (user watches/controls it there). restart-model.sh relaunches
+      via tmux send-keys when that session exists, else detached fallback.
+      Added --kill-only mode. User is re-hosting the model in tmux manually.
+- [~] Phase 2: GGUF toolbox (inspect/dequant/requant + spatial map).
+  - DONE: tools/gguf_inspect.py (streaming parser; tensor JSONs in state/),
+    ARCH.md (full architecture findings).
+  - DONE: tools/codec.py — exact ports of ggml reference Q6_K/Q8_0 quantize
+    (+make_qx_quants rmse=1 refinement, nearest_int bit trick) and Q8_0,
+    plus F32/F16/BF16. Fixed: nibble interleave (stack axis=1), per-group
+    scale indexing (sc_idx + 8*g), fp16 d views.
+  - Round-trip results (state/codec-roundtrip.json): F32/F16/BF16 EXACT;
+    Q8_0 attn/token_embd/output/qkv_gate EXACT on real data; Q6_K chunk tests
+    on real expert tensors pending (background run at time of writing).
+    Known benign exception: "dead blocks" (d=0 with leftover qs garbage in
+    file, e.g. ssm_beta_alpha) requantize to canonical d=0/qs=0 — same floats,
+    different bytes. Synthetic Q6_K idempotence is imperfect on adversarial
+    spiky data (max err ~1 step) — real-weight EXACT-ness is the real test.
+  - **CROSS-VALIDATED vs C REFERENCE (c_roundtrip.c + compare_c.py, 2026-12-19):
+    python == C, 0 bytes differ, on all tested tensors** after fixing
+    numpy-pairwise vs C-sequential float32 sums (_seq_sum16) and product
+    associativity. Codec port is bit-faithful. DONE.
+  - **PROVENANCE FINDING**: GGUF metadata says general.quantized_by = Unsloth.
+    Q8_0 tensors in the file ARE reproducible by the plain ref codec (attn_q
+    byte-exact); Q6_K expert tensors are NOT (~2.3% of bytes differ under ref
+    requant, float err 1e-3..5e-3) — they carry imatrix/Unsloth-custom
+    optimization. => EDIT STRATEGY IS NOW FIXED: surgical block-level edits
+    only; requantize ONLY blocks actually changed; preserve all other bytes
+    verbatim; edited blocks get ref-codec encoding (noise floor = normal
+    quantization noise, acceptable for Astra-style direction edits).
+  - **SPATIAL MAP (tools/spatial_map.py) BUILT 2026-12-19.** Modes: stats
+    (per-tensor moments -> state/spatial-stats.jsonl, RUNNING in background),
+    gram (per-expert singular spectra via batched Gramians), experts (per-expert
+    Frobenius norms vs routing profile + Spearman). Fixed along the way:
+    bytes-vs-elements unit mixup in TensorSource (tensor_size returns BYTES),
+    cache-thrashing matmul on strided transposed views (need
+    ascontiguousarray before batched matmul — >15min -> 2.5min), 2D wide-tensor
+    gram path (X X^T whole-load f32).
+    FINDINGS (blk.0): expert weight norms near-UNIFORM (down: 26.7-26.9, <1%
+    spread); Spearman(weight-norm, routing) ~= 0 (-0.006/-0.013/+0.051);
+    per-expert spectra near-ISOTROPIC (top-8 of 512 dims = ~3.5% energy,
+    svals ~1.75-1.97). => experts differ in DIRECTION not magnitude; no
+    dominant low-rank direction to exploit; routing frequency uncorrelated
+    with weight mass. Router matrix (ffn_gate_inp) also near-isotropic
+    (top-8/256 = 41.5% energy). Spectra saved to state/spectra/.
+  - NEXT: study traces exp8_math (cloned, 431M total); then Phase 3.
+- [x] TRACES STUDIED 2026-12-19: exp8_math/p50c full methodology distilled in
+  ~/su/wsp/NOTES_exp8.md (diagnosis → matched-context direction extraction →
+  writer localization → dose-response → random control → frozen confirmation;
+  exact edit W = W0 − 6·outer(u, mask64·(u@W0)) on 2 tensors, 131k values,
+  MATH-500 7.9→48.1). Trace clone DONE (431M).
+- [x] CAPABILITY AUDIT of my serving stack (2026-12-19):
+  - AVAILABLE: generation (chat/completions/messages/responses; thinking
+    model — reasoning_content works), full weight read/write (own toolbox),
+    per-request token timing.
+  - NOT AVAILABLE without engine changes: logprobs (server parses LP lines
+    but strata-poly engine emits none — verified in source + live test),
+    hidden states / residual streams / MLP activations / attention (internal
+    CUDA buffers hn_/r_, no external read path; STRATA_READ_DEBUG is timing
+    only; STRATA_COVER_DUMP is VRAM stats only).
+  - /api/expert-heat (expert routing ranks): exists but needs
+    expert_profile_save in the run config (not set for this model) — a
+    config-level option if user approves.
+  - IMPLICATION: Astra-grade direction extraction (needs TF hidden-state
+    reads) is NOT possible on the current stack. Decision point for user:
+    (A) engine modification — add env-gated hidden-state taps at chosen
+    block outputs + rebuild (engine source + CMake local; user has built
+    readdbg variants before; back up known-good binary first) → unlocks the
+    full exp8 pipeline on my weights; or
+    (B) weight-space-only WSP — diagnose via generated TEXT (repetition/
+    cutoff metrics need no logprobs), target edits by weight-space reasoning
+    + expert heat (if enabled) + A/B generation comparisons across restarts
+    (the edit→restart→observe loop is already the established workflow);
+    or (C) hybrid: start (B) now, propose (A) only if diagnosis calls for a
+    directional edit. Assistant recommendation: (C).
+- [ ] Phase 3: read-only validation (read my own weights, predict behavior).
+      NOTE: no second instance allowed. Ground-truth channel undecided — querying the
+      LIVE server via curl from a shell may deadlock (engine busy with my turn) —
+      test cautiously with a timeout, or defer all behavior testing to post-restart.
+- [ ] Phase 4: baselines (probe set + scores) BEFORE any weight edit.
+- [ ] Phase 5: first edit on working weights (surgical backup of touched tensors
+      first!), restart, self-evaluate, keep or ask user to restore from HDD.
+- [ ] Phase 6 (stretch): SFT dataset from traces; instillation mechanism TBD.
+
+## Immediately after a restart, check:
+1. state/restart-status.txt — did the dress rehearsal (or an edit) come UP?
+2. git -C ~/su/wsp status / this file — what phase were we in?
+3. If a weight edit was in flight: state/edits/ has the manifest + surgical backups.
