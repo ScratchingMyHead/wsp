@@ -169,7 +169,7 @@ def main():
                                 "sign_acc_last_layer": round(float(sa), 3),
                                 "auc_last_layer": round(float(a), 3)}
 
-    # ---- split-half (direction from half, test on the other half) ----
+    # ---- split-half (direction from half, test on the other half) — per layer ----
     rng = random.Random(args.seed)
     idx = list(range(n_pairs))
     rng.shuffle(idx)
@@ -177,21 +177,19 @@ def main():
     folds = [(idx[:half], idx[half:]), (idx[half:], idx[:half])]
     report["split_half"] = {}
     for tag in ("full", "lastk"):
-        res = []
-        for tr, te in folds:
-            u = np.zeros((layers, dim))
-            for i in tr:
-                d = data[i]
-                u += rowmean_lastk(d["hc"], K).astype(np.float64) - rowmean_lastk(d["hw"], K).astype(np.float64)
-            u /= len(tr)
-            signs = []
-            for i in te:
-                d = data[i]
-                fc = rowmean_lastk(d["hc"], K)[layers - 1].astype(np.float64)
-                fw = rowmean_lastk(d["hw"], K)[layers - 1].astype(np.float64)
-                signs.append(bool(fc @ u[layers - 1] > fw @ u[layers - 1]))
-            res.append(round(float(np.mean(signs)), 3))
-        report["split_half"][tag] = res
+        fn = (lambda d: d.mean(axis=0)) if tag == "full" else (lambda d: rowmean_lastk(d, K))
+        fc_all = np.array([fn(d["hc"]).astype(np.float64) for d in data])
+        fw_all = np.array([fn(d["hw"]).astype(np.float64) for d in data])
+        per_layer = []
+        for t in range(layers):
+            res = []
+            for tr, te in folds:
+                ut = (fc_all[tr, t] - fw_all[tr, t]).mean(axis=0)
+                signs = [(fc_all[i, t] @ ut) > (fw_all[i, t] @ ut) for i in te]
+                res.append(round(float(np.mean(signs)), 3))
+            per_layer.append(res)
+        report["split_half"][tag] = {"per_layer": per_layer,
+                                     "last_layer": per_layer[layers - 1]}
 
     # ---- sign-flip + norm diagnostics ----
     report["flipped"] = {}
@@ -233,6 +231,7 @@ def main():
         report["control_mismatched"][tag] = {"sign_acc_in_sample": round(in_sample, 3),
                                              "split_half": accs}
 
+    os.makedirs(args.out, exist_ok=True)
     out_path = os.path.join(args.out, "direction-report.json")
     with open(out_path, "w") as f:
         json.dump(report, f, indent=2)

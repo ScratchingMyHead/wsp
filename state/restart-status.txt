@@ -38,3 +38,9 @@
 2026-12-19 13:49:54 | GPU | vram used=1MiB after ~0s
 2026-12-19 13:49:55 | LAUNCHED | run-image.sh started in tmux wsp-model:model
 2026-12-19 13:50:55 | UP | model serving on port 8080 after 61s
+2026-12-19 15:40:50 | START | restart requested (dry_run=0)
+2026-12-19 15:40:50 | FIND | server pids: 716170 
+2026-12-19 15:40:55 | KILLED | server terminated, port 8080 free (extra ~0s)
+2026-12-19 15:40:55 | GPU | vram used=1MiB after ~0s
+2026-12-19 15:40:56 | LAUNCHED | run-image.sh started in tmux wsp-model:model
+2026-12-19 15:41:57 | UP | model serving on port 8080 after 62s

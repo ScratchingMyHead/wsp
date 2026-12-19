@@ -1,0 +1,7 @@
+[15:15:00]     tf-read: 0.7s prompt_tokens=274 engine_rows=270 segs=['tap-3336-pos0-n270.bin'] (all new: ['tap-3336-pos0-n270.bin', 'tap-3337-pos270-n3.bin'])
+[15:15:01]     tf-read: 0.4s prompt_tokens=274 engine_rows=270 segs=['tap-3338-pos0-n270.bin'] (all new: ['tap-3338-pos0-n270.bin', 'tap-3339-pos270-n3.bin'])
+[15:15:01] [1/2] gsm8k_train_3313 (gsm8k): gold='20' -> wrong='22' x3
+[15:15:01]     tf-read: 0.8s prompt_tokens=585 engine_rows=581 segs=['tap-3340-pos0-n581.bin'] (all new: ['tap-3340-pos0-n581.bin', 'tap-3341-pos581-n3.bin'])
+[15:15:02]     tf-read: 0.5s prompt_tokens=585 engine_rows=581 segs=['tap-3342-pos0-n581.bin'] (all new: ['tap-3342-pos0-n581.bin', 'tap-3343-pos581-n3.bin'])
+[15:15:02] [2/2] math_train_number_theory_450 (math): gold='3' -> wrong='1' x19
+[15:15:02] done: 2 pairs. skipped: {}

@@ -1,0 +1,110 @@
+{
+  "n_pairs": 37,
+  "layers": 2,
+  "dim": 2048,
+  "lastk": 32,
+  "sources": {
+    "gsm8k": 29,
+    "math": 8
+  },
+  "dir_norm_full": [
+    0.025,
+    0.534
+  ],
+  "act_norm_full": 10.188,
+  "dir_norm_lastk": [
+    0.081,
+    2.066
+  ],
+  "act_norm_lastk": 10.633,
+  "probe": {
+    "full": {
+      "sign_acc_per_layer": [
+        0.946,
+        0.73
+      ],
+      "auc_per_layer": [
+        0.232,
+        0.293
+      ],
+      "sign_acc_last_layer": 0.73,
+      "auc_last_layer": 0.293
+    },
+    "lastk": {
+      "sign_acc_per_layer": [
+        0.919,
+        0.784
+      ],
+      "auc_per_layer": [
+        0.226,
+        0.272
+      ],
+      "sign_acc_last_layer": 0.784,
+      "auc_last_layer": 0.272
+    }
+  },
+  "split_half": {
+    "full": {
+      "per_layer": [
+        [
+          0.842,
+          0.944
+        ],
+        [
+          0.737,
+          0.778
+        ]
+      ],
+      "last_layer": [
+        0.737,
+        0.778
+      ]
+    },
+    "lastk": {
+      "per_layer": [
+        [
+          0.842,
+          0.889
+        ],
+        [
+          0.789,
+          0.667
+        ]
+      ],
+      "last_layer": [
+        0.789,
+        0.667
+      ]
+    }
+  },
+  "flipped": {
+    "full": {
+      "sign_acc": 0.73,
+      "sign_acc_flipped": 0.27,
+      "norm_explains_sign": 0.324,
+      "wrong_bigger_norm_frac": 0.676
+    },
+    "lastk": {
+      "sign_acc": 0.784,
+      "sign_acc_flipped": 0.216,
+      "norm_explains_sign": 0.378,
+      "wrong_bigger_norm_frac": 0.676
+    }
+  },
+  "control_mismatched": {
+    "full": {
+      "sign_acc_in_sample": 0.757,
+      "split_half": [
+        0.263,
+        0.333
+      ]
+    },
+    "lastk": {
+      "sign_acc_in_sample": 0.784,
+      "split_half": [
+        0.526,
+        0.667
+      ]
+    }
+  }
+}

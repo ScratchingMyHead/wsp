@@ -249,14 +249,42 @@ weights, starting read-only validation, then real edits. Full plan in
      bbb93f41 (old edbad595 = .pre-wsp3).  Verified: 581-row read -> 0 zero
      rows (was 68); repro test sane (median cos ~0.99, tail rows diverge only
      where the suffix differs).
-   - RE-COLLECTION of the 40 perturbation pairs in flight (run2); analysis
-     tools updated: tap_probe.attribute_prompt_segs (exact-tiling attribution —
-     survives session re-prefill bursts landing in the window), tap_repair.py
-     (post-hoc seg repair + cleanup), tap_direction.py (exclusion flag, flipped
-     sign + norm diagnostics, MISMATCHED-pair control — label-swap control was
-     degenerate: always 0.5 in expectation).
-   - NEXT after pilot: validated direction or honest null -> writer localization
-     (per-expert/per-stream activation reads = more engine work) -> dose-response.
+   - RE-COLLECTION done 2026-12-19 16:02 (run2, fixed engine): 40/40 pairs,
+     92 files, ZERO zero-rows.  Layout proof: rowwise cos(correct, wrong) ~0.998
+     on shared prefix, localized divergence in the corrupted/answer region
+     (layer-32 last-50 drops to ~0.94).  Analysis tools updated: tap_probe.
+     attribute_prompt_segs (exact-tiling attribution — survives session
+     re-prefill bursts landing in the window), tap_repair.py (post-hoc seg
+     repair + cleanup), tap_direction.py (per-layer split-half, exclusion flag,
+     flipped sign + norm diagnostics, MISMATCHED-pair control — label-swap
+     control was degenerate: always 0.5 in expectation).
+   - PILOT VERDICT 2026-12-19: VALIDATED DIRECTION (with caveats).  Clean
+     numbers (all 40; burst-excluded 37 nearly identical):
+     * in-sample sign acc (correct>wrong projection): layer16 0.925-0.95,
+       layer32 0.725-0.784.
+     * split-half (direction from 20 pairs, test other 20), per-layer
+       out-of-sample: layer16 0.84-0.95, layer32 0.65-0.79.  CONTROLS:
+       mismatched-pair control split-half 0.2-0.67 (chance-ish) -> the
+       matched contrast carries the signal, not a global drift.
+     * natural pair gsm8k_train_3187 (both solutions the model's own, no
+       planting): direction trained on the 40 pert pairs classifies it
+       correct>wrong at BOTH layers, both readouts (lastk layer16 margin
+       +0.037 vs pert mean +0.006 sd 0.007 = ~4 sigma above the pert
+       distribution's mean, correct side).  Direction TRANSFERS.
+     * character: layer16 direction is TINY (norm 0.025-0.081 vs activation
+       ~10.3-10.7) but highly consistent; layer32 norm 0.53-2.06.  Pooled
+       AUC 0.22-0.27 is a between-problem artifact (wrong variants have
+       bigger norms ~70% of the time = complexity effect); the valid metric
+       is the WITHIN-PAIR sign, which is what sign-acc measures.
+     Caveats: n=40 (split-half CIs wide); wrong variants are PLANTED arithmetic
+     errors in otherwise-correct solutions -> direction may encode "local
+     inconsistency present" rather than general correctness; only layers 16/32
+     tapped (mid/late); FP/SSM non-determinism floor (repro test: median cos
+     ~0.99, outlier rows to ~0.25) is above the layer16 signal norm — sign
+     consistency survives it, but per-row reads are noisy.
+   - NEXT: writer localization (which weight tensors the direction writes
+     through — per-expert/per-stream activation reads = more engine work)
+     -> dose-response (steer weights along u, watch behavior move).
 - [ ] Phase 3: read-only validation (read my own weights, predict behavior).
       NOTE: no second instance allowed. Ground-truth channel undecided — querying the
       LIVE server via curl from a shell may deadlock (engine busy with my turn) —

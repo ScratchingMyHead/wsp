@@ -1,0 +1,10 @@
+[14:55:15] pilot: 1 problems, temp=0.8, max_tokens=1536
+[14:55:15] [1/1] gsm8k_train_3962 (gsm8k) sampling...
+[14:55:18]     try 0: OK  pred='\\$14' finish=stop
+[14:55:21]     try 1: OK  pred='\\$14' finish=stop
+[14:55:21]     try 2: OK  pred='\\$14' finish=stop
+[14:55:22]     try 3: OK  pred='\\$14' finish=stop
+[14:55:23]     try 4: OK  pred='\\$14' finish=stop
+[14:55:24]     try 5: OK  pred='\\$14' finish=stop
+[14:55:24]   SKIP: correct=True wrong=False after 6 tries
+[14:55:24] all done
