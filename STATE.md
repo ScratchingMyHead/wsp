@@ -209,12 +209,54 @@ weights, starting read-only validation, then real edits. Full plan in
     (zero flips)**, text-identical 4/30 (<= same-binary noise floor 6/30).
     Taps are a pure observation layer. Committed engine patch: main.cpp (LP) +
     qwen4.cpp/hpp (taps); user's engine.cpp WIP left untouched.
-- [ ] NEXT — direction extraction pilot: with taps + logprobs, run the Astra
-      matched-context pipeline on myself: TF reads over behavior-pair contexts
-      at tapped layers -> candidate directions -> writer localization (MoE
-      expert x intermediate-dim activation) -> dose-response via paired logprob
-      reads. First deliverable: a validated direction (or the honest finding
-      that no clean one exists at 4k-token math behavior).
+- [~] DIRECTION EXTRACTION PILOT (in progress 2026-12-19):
+  - REPRODUCIBILITY (tools/tap_repro_test.py): identical-prefix rows across two
+    prefills: median cos 0.9998, >75% rows cos >= 0.9998, tail rows bitwise
+    identical; but scattered outlier rows (cos down to ~0.2, rows 3-127 region,
+    uncorrelated with row norm) = FP/batch non-determinism. Noise floor is
+    workable with robust aggregation. Also: identical prompts hit the SLOT CACHE
+    (no re-prefill, no taps) — vary prompts to force fresh prefills. usage.
+    prompt_tokens consistently = engine rows + 4 (segment tiling is ground truth).
+  - SAMPLING-PAIR ATTEMPT FAILED (state/probe-pilot/): 16 problems, temp 0.8,
+    8 tries each — yield 1/16. The model is extremely consistent at temp 0.8
+    (15/16 problems ~8/8 identical samples; failures systematic, not sampling
+    noise: e.g. one problem 8/8 wrong + truncated). => temp-0 baseline solutions
+    are distributionally ~ temp-0.8 samples; style-confound worry dissolved.
+  - PIVOT: PERTURBATION PAIRS (tools/tap_perturb.py, RUNNING): baseline-v1
+    correct solutions (equiv=True) with every occurrence of the gold number
+    replaced by a randomized wrong value (planted arithmetic error, consistent
+    throughout text); wrongness verified via mq.extract + is_equiv; both variants
+    TF-read (max_tokens=1, prefill = measurement). 40 pairs target.
+    Smoke test passed (state/probe-perturb-smoke/).
+  - ANALYSIS (tools/tap_direction.py, written): per-layer mean-difference
+    direction (full-row + last-K=32 answer-region variants); validation =
+    per-problem sign accuracy, AUC, split-half (train/test fold swap), random
+    label-swap control. Natural pair gsm8k_train_3187 (probe-pilot) kept as
+    out-of-sample validation.
+   - TAP LAYOUT BUG FOUND + FIXED 2026-12-19 (~15:45): the D2H copy landed at
+     `ring + slot*n_embd` but the ring/file layout is [row][slot][n_embd] (row
+     stride = nt*n_embd) — slot 1's contiguous copy overwrote slot 0's rows.
+     Files were: row 0 correct; rows 1..n/2 = layer-32 data interleaved (tap0 =
+     layer32 odd rows, tap1 = layer32 even rows); rows beyond = STALE ring
+     contents from previous segments (the constant "513 valid rows" = the boot
+     warm-start's last 1024-row segment wrote floats up to (1024+1)*2048, which
+     in file coords covers rows 0..512; beyond that never written since boot =
+     zeros).  ALL tap files from the first run were garbage (probe-perturb v1 —
+     kept as pairs.jsonl.garbage-layout for provenance).  Forward pass/response
+     unaffected (taps are observation-only).  FIX: slot-major staging
+     ([slot][rows][n_embd], copy at slot*rows*n_embd) + host interleave at flush
+     into the unchanged [row][tap] file format; new member wsp_xlat_.  Binary
+     bbb93f41 (old edbad595 = .pre-wsp3).  Verified: 581-row read -> 0 zero
+     rows (was 68); repro test sane (median cos ~0.99, tail rows diverge only
+     where the suffix differs).
+   - RE-COLLECTION of the 40 perturbation pairs in flight (run2); analysis
+     tools updated: tap_probe.attribute_prompt_segs (exact-tiling attribution —
+     survives session re-prefill bursts landing in the window), tap_repair.py
+     (post-hoc seg repair + cleanup), tap_direction.py (exclusion flag, flipped
+     sign + norm diagnostics, MISMATCHED-pair control — label-swap control was
+     degenerate: always 0.5 in expectation).
+   - NEXT after pilot: validated direction or honest null -> writer localization
+     (per-expert/per-stream activation reads = more engine work) -> dose-response.
 - [ ] Phase 3: read-only validation (read my own weights, predict behavior).
       NOTE: no second instance allowed. Ground-truth channel undecided — querying the
       LIVE server via curl from a shell may deadlock (engine busy with my turn) —
