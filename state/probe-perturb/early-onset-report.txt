@@ -1,0 +1,47 @@
+40 pairs, 8 taps (from header tap-16-pos0-n270.bin)
+header slot order: [('L9', 'ffn'), ('L10', 'ffn'), ('L11', 'ffn'), ('L12', 'ffn'), ('L9', 'attn'), ('L10', 'attn'), ('L11', 'attn'), ('L12', 'attn')]
+
+usable pairs: 40
+
+=== full: per-tap matched split-half OOS sign-acc + mismatched control (header order) ===
+tap  layer point   matched_SH(OOS)      mismatched_in  mismatched_SH
+0   L 9   ffn       [0.75, 0.75]   0.500          [0.35, 0.15]
+1   L10   ffn        [0.75, 0.7]   0.500          [0.35, 0.15]
+2   L11   ffn        [0.75, 0.8]   0.500          [0.35, 0.15]
+3   L12   ffn         [0.9, 0.8]   0.625          [0.35, 0.15]
+4   L 9  attn        [0.7, 0.75]   0.475          [0.35, 0.15]
+5   L10  attn       [0.75, 0.75]   0.525          [0.35, 0.15]
+6   L11  attn       [0.75, 0.85]   0.525          [0.35, 0.15]
+7   L12  attn        [0.9, 0.75]   0.575          [0.35, 0.15]
+
+=== lastk: per-tap matched split-half OOS sign-acc + mismatched control (header order) ===
+tap  layer point   matched_SH(OOS)      mismatched_in  mismatched_SH
+0   L 9   ffn       [0.75, 0.55]   0.650          [0.2, 0.25]
+1   L10   ffn        [0.85, 0.6]   0.675          [0.25, 0.35]
+2   L11   ffn         [0.8, 0.6]   0.675          [0.25, 0.3]
+3   L12   ffn        [0.8, 0.65]   0.700          [0.25, 0.3]
+4   L 9  attn        [0.7, 0.55]   0.625          [0.2, 0.2]
+5   L10  attn        [0.8, 0.55]   0.600          [0.2, 0.35]
+6   L11  attn       [0.85, 0.55]   0.650          [0.25, 0.3]
+7   L12  attn         [0.8, 0.6]   0.700          [0.25, 0.3]
+
+=== RESIDUAL order (the order the stream is written) ===
+step  layer point   matched_SH(mean)  mism_SH(mean)  verdict
+   0  L 9  attn   0.725            0.250        -
+   1  L 9   ffn   0.750            0.250        -
+   2  L10  attn   0.750            0.250        -
+   3  L10   ffn   0.725            0.250        -
+   4  L11  attn   0.800            0.250        ONSET
+   5  L11   ffn   0.775            0.250        -
+   6  L12  attn   0.825            0.250        present
+   7  L12   ffn   0.850            0.250        present
+
+ONSET: the correct-vs-wrong direction first appears consistently at L11 attn.
+  => written by L11's attention/GDN sublayer, or earlier.
+
+=== per-layer attn vs ffn (full readout): is the MoE a passenger? ===
+layer  signacc_attn(SH)  signacc_ffn(SH)  ||U_attn||  ||U_ffn||  cos(Ua,Uf)  ||Uffn-Ua||
+L9      [0.7, 0.75]     [0.75, 0.75]   0.0032     0.0033     +0.974      0.0008
+L10     [0.75, 0.75]      [0.75, 0.7]   0.0035     0.0037     +0.969      0.0009
+L11     [0.75, 0.85]      [0.75, 0.8]   0.0039     0.0044     +0.924      0.0017
+L12      [0.9, 0.75]       [0.9, 0.8]   0.0049     0.0055     +0.942      0.0018

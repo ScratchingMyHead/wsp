@@ -13,6 +13,8 @@
 # Relaunch target: if tmux session $WSP_TMUX_SESSION (default "wsp-model") with
 # window "model" exists, the model is launched IN that tmux window so the user
 # can watch the startup. Otherwise it falls back to a detached background launch.
+# The relaunch defaults to run-taps.sh (WSP hidden-state taps ON) — this is the WSP
+# restart path.  Override with WSP_RESTART_LAUNCH=.../run-image.sh for a taps-off restart.
 #
 # Logs:   ~/su/wsp/state/restart.log        (this script)
 #         ~/su/wsp/state/restart-status.txt (phase timeline, machine-readable)
@@ -24,7 +26,11 @@ set -u
 WSP_STATE=/home/rj/su/wsp/state
 LOG=$WSP_STATE/restart.log
 STATUS=$WSP_STATE/restart-status.txt
-LAUNCH=/home/rj/polystrata/run-image.sh
+# Relaunch target.  Default: run-taps.sh — this is the WSP restart path, so hidden-state taps are
+# ON (see run-taps.sh).  For a taps-off restart override it:
+#   WSP_RESTART_LAUNCH=/home/rj/polystrata/run-image.sh ./restart-model.sh
+LAUNCH="${WSP_RESTART_LAUNCH:-/home/rj/polystrata/run-taps.sh}"
+LAUNCH_NAME="$(basename "$LAUNCH")"
 TMUX_SESSION="${WSP_TMUX_SESSION:-wsp-model}"
 TMUX_WINDOW="model"
 # Pattern that uniquely identifies the model server (matches its cmdline):
@@ -168,7 +174,7 @@ if [ ! -x "$LAUNCH" ]; then
 fi
 
 START_EPOCH=$(date +%s)
-LAUNCH_CMD="cd /home/rj/polystrata && ./run-image.sh"
+LAUNCH_CMD="cd /home/rj/polystrata && ./$LAUNCH_NAME"
 if command -v tmux >/dev/null 2>&1 && tmux has-session -t "$TMUX_SESSION" 2>/dev/null \
    && tmux list-windows -t "$TMUX_SESSION" -F '#{window_name}' 2>/dev/null | grep -qx "$TMUX_WINDOW"; then
     TARGET="$TMUX_SESSION:$TMUX_WINDOW"
@@ -177,11 +183,11 @@ if command -v tmux >/dev/null 2>&1 && tmux has-session -t "$TMUX_SESSION" 2>/dev
     tmux send-keys -t "$TARGET" C-c 2>/dev/null
     sleep 1
     tmux send-keys -t "$TARGET" "$LAUNCH_CMD" Enter
-    status LAUNCHED "run-image.sh started in tmux $TARGET"
+    status LAUNCHED "$LAUNCH_NAME started in tmux $TARGET"
 else
     log "tmux session '$TMUX_SESSION' (window '$TMUX_WINDOW') not found — detached fallback"
     ( cd /home/rj/polystrata && setsid nohup "$LAUNCH" >> "$LOG" 2>&1 & )
-    status LAUNCHED "run-image.sh started (detached fallback)"
+    status LAUNCHED "$LAUNCH_NAME started (detached fallback)"
 fi
 
 # --- health check ----------------------------------------------------------

@@ -303,10 +303,43 @@ weights, starting read-only validation, then real edits. Full plan in
      * target for surgery: L16 and L18 (both readouts strong, controls
        clean); L15 strong too (same GDN block family); QSA full-attn layer
        L3 is NOT involved (0.7-0.75 from tap0, chance-level).
-   - NEXT: sublayer localization at L15/16/18 (post-attn/GDN vs post-MoE
-     taps in qwen4.cpp block-end, NO per-expert taps — disk) to name the
-     writing matrices -> dose-response (steer weights along u, watch
-     behavior move).
+   - SUBTAP ENGINE PATCH 2026-12-19 (built, deployed, VERIFIED): added a
+     post-ATTN tap point (STRATA_WSP_TAP_ATTN_LAYERS) alongside the block-end
+     (post-MoE) tap.  qwen4.cpp/hpp: layer_head taps the residual right after
+     the attention/GDN write (before MoE); layer_tail keeps the block-end tap;
+     both share a new wsp_capture(); file header gains a "points" field
+     (["ffn"...,"attn"...]) parallel to "layers".  New binary 2ddae25a (old
+     bbb93f41 preserved as engine-poly-readdbg/strata-poly.pre-attn).
+     Launch infra: run-taps.sh (taps-ON opt-in; defaults L15/16/18 at BOTH
+     points -> state/taps-sublayer); restart-model.sh now relaunches run-taps.sh
+     (override: WSP_RESTART_LAUNCH=.../run-image.sh for a taps-off restart).
+     run-image.sh + the config stay taps-OFF (the fast agent path).
+     VERIFIED via fresh prefills: all 6 slots tap (ffn+attn at 15/16/18), file
+     sizes exact, MoE deltas healthy (L18 largest, ~51% of attn norm), generation
+     coherent.  NOTE: the boot warm-start path does NOT tap L18 (and only L15 on
+     its first pass) — a warm-start quirk, NOT a patch bug; collection uses fresh
+     prefills, which are correct.  Wipe taps-sublayer between phases.
+   - LOCALIZATION COMPLETE 2026-12-20 (4 rounds via API+taps; NO weight edits yet).
+      u is a gradual residual-stream buildup, not a single-layer write:
+      * depth scan: strong readout L15-L18; weak signal from L0.
+      * sublayer L15/16/18: u present at the post-attn residual; MoE carries it
+        (cos 0.94-0.97, delta 0.004-0.023) -> MoE is NOT the writer.
+      * onset L12-L15: present at L12 (~0.85) -> ~0.92 by L15.
+      * early L9-L12: present from L9 (~0.72-0.75) and accumulates; ||U|| grows
+        0.0032 (L9) -> 0.0055 (L12) -> 0.0176 (L15).  No sharp onset layer.
+      GGUF recurrent_layers: only L11/L23/L34 are full-attention; L12-L15 are GDN.
+      L11 (full-attn) sits in the L9->L12 gap but is NOT a special writer (u present
+      before and after).  MoE ruled out at every layer.  L12 reproduced across two
+      independent collections (0.85 vs 0.825, within 40-pair noise).
+      VERDICT: the writer is the attention/GDN path collectively (distributed,
+      depth-accumulating); the MoE never authors u.  Surgery target = attn/GDN output
+      projections, not MoE matrices.
+   - NEXT: dose-response — map u onto weight perturbations of the attn/GDN output
+      projections.  Taps are the hc-mean over 4 hyper-connection streams, so the hc
+      structure must be respected when mapping u to weights.  Baselines FIRST (Phase 4)
+      + surgical backup of any touched tensor (Phase 5).  Tools: onset_analysis.py
+      (env WSP_PAIRS / WSP_TAP_DIR); refine-onset.sh / refine-early.sh (restart+wipe+
+      collect+analyze); tools/gguf_recurrent.py (layer-structure reader).
 - [ ] Phase 3: read-only validation (read my own weights, predict behavior).
       NOTE: no second instance allowed. Ground-truth channel undecided — querying the
       LIVE server via curl from a shell may deadlock (engine busy with my turn) —
