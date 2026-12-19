@@ -1,0 +1,59 @@
+{
+ "created": "2026-12-19T13:55:31+1300",
+ "purpose": "WSP quality baseline before engine modification / weight edits",
+ "sampling": {
+  "temperature": 0,
+  "max_tokens": 4096,
+  "stream": false,
+  "thinking": "server default (on)"
+ },
+ "suite": {
+  "seed": 20261219,
+  "n": {
+   "gsm8k": 100,
+   "math": 60,
+   "aime": 0
+  }
+ },
+ "problem_ids": [
+  "gsm8k_train_2939",
+  "gsm8k_train_3222",
+  "gsm8k_train_6750",
+  "gsm8k_train_1127",
+  "gsm8k_train_4623",
+  "gsm8k_train_1626",
+  "gsm8k_train_2413",
+  "gsm8k_train_369",
+  "gsm8k_train_2717",
+  "gsm8k_train_3591",
+  "gsm8k_train_2719",
+  "gsm8k_train_495",
+  "gsm8k_train_3830",
+  "gsm8k_train_4161",
+  "gsm8k_train_6524",
+  "gsm8k_train_5610",
+  "gsm8k_train_1984",
+  "gsm8k_train_3586",
+  "gsm8k_train_2880",
+  "gsm8k_train_4550",
+  "gsm8k_train_1350",
+  "gsm8k_train_1945",
+  "gsm8k_train_2507",
+  "gsm8k_train_3660",
+  "gsm8k_train_4621",
+  "gsm8k_train_3258",
+  "gsm8k_train_6421",
+  "gsm8k_train_5962",
+  "gsm8k_train_1930",
+  "gsm8k_train_7182"
+ ],
+ "scoring": {
+  "equiv": "mathqa_port.is_equiv (original MATH checker)",
+  "numeric": "lenient float match",
+  "gold": "practice 'answer' field",
+  "dup8_tail": "share of 8-grams in last 512 words seen earlier (whitespace tokens)"
+ },
+ "engine_binary_md5": "edbad595ca0eac3ee3564393c66b1dc3",
+ "weights_sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e  /home/rj/models/Qwen4-35B-A3B-UD-Q6_K_XL/mmproj-BF16.gguf\n078773c03d4bbedf5461189204de507bb064c3b6e4cfab6b5b3a24a6d53e7b8d  /home/rj/models/Qwen4-35B-A3B-UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf\n537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e  /home/rj/models/Qwen4-35B-A3B-UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+ "engine_git": "76400d2 [Qwen4] Read-path instrumentation behind STRATA_READ_DEBUG"
+}

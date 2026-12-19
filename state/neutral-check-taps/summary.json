@@ -1,0 +1,21 @@
+{
+ "gsm8k": {
+  "n": 30,
+  "acc_equiv": 0.9,
+  "acc_numeric": 0.7,
+  "no_boxed": 0.0,
+  "cut_share": 0.0,
+  "mean_completion_tokens": 265.6,
+  "loop_end_share": 0.0,
+  "mean_dup8_tail": 0.0
+ },
+ "overall": {
+  "n": 30,
+  "errors": 0,
+  "acc_equiv": 0.9,
+  "acc_numeric": 0.7,
+  "cut_share": 0.0,
+  "mean_completion_tokens": 265.6,
+  "total_seconds": 74.5
+ }
+}

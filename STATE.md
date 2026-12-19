@@ -152,8 +152,8 @@ weights, starting read-only validation, then real edits. Full plan in
   print it in one flush, reads_logits forced on for such requests.
   Build: cmake --build ~/polystrata/build-debug --target strata-poly (only
   main.cpp recompiled). SWAPPED IN 2026-12-19 (see below) — live-verified.
-  NOT committed in polystrata repo yet (their WIP phase15 engine.cpp diff
-  stays untouched; commit main.cpp after live verification).
+  COMMITTED in polystrata repo 2026-12-19 together with the tap patch
+  (their WIP phase15 engine.cpp diff stays untouched/uncommitted).
 - [x] ENGINE SWAP DONE 2026-12-19 ~13:10: new binary (md5 9164a395…) live
   via restart-model.sh; old preserved as engine-poly-readdbg/strata-poly.pre-lp
   (3d536a17…). LOGPROBS VERIFIED LIVE: logprobs=true returns OpenAI entries
@@ -174,13 +174,47 @@ weights, starting read-only validation, then real edits. Full plan in
   none); experts uniform (std 0.026-0.032 all 41 blocks); per_layer_token_embd
   std 0.246 ≫ token_embd 0.012 (PLE table, big scale — understand before
   touching shard 2). state/spatial-stats.jsonl (gitignored, regenerable).
-- [ ] NEXT — WSP target decision (user): diagnosis found no loop pathology
-      to fix. Options: (a) stress-test harder/longer (AIME, 32k budget) to
-      see if a pathology exists at all; (b) instillation of capability
-      (the project's stated goal) rather than defect-fixing; (c) conclude
-      no edit needed. Also still pending: hidden-state taps (needs engine
-      design work on the now-proven-neutral binary) if a directional edit
-      is ever wanted.
+- [x] TARGET DECISION 2026-12-19 (user): goal is (ii)-style — use WSP *in place
+      of* training to instill innate parameter-space reasoning (no training on
+      this machine). Taps first: the keystone for both finding edit targets AND
+      verifying that an edit created a self-representation.
+- [x] HIDDEN-STATE TAPS BUILT + LIVE-VERIFIED 2026-12-19:
+  - Engine patch (qwen4.cpp/hpp): env-gated taps STRATA_WSP_TAP_LAYERS="16,32"
+    + STRATA_WSP_TAP_DIR (set in the run config's env). At each tapped block's
+    output: tap_hc_mean of the residual (hc=4-stream mean, 2048 f32/row) ->
+    device scratch -> pinned ring -> file per segment. One bool check/layer when
+    off. Guards: no batch rows, no decode steps (in_step_), no keep-replay,
+    not while graph-recording, n <= rows_ (1024 = run()'s bound).
+  - SEGMENT semantics: read() processes a logical call as many <=1024-row chunks
+    with pos_ advancing; one file per chunk (discontinuity-flush in layer_tail +
+    completion-hook flush; stream-sync before reading the ring). Header line
+    {"magic":"WSP1","pos0","n","layers",...} then f32le [row][tap][n_embd].
+    Reader: tools/tap_read.py (summary / --list).
+  - Buffers are standalone dmalloc/hmalloc sized rows_ — NOT fbuf (scratch pool
+    is re-pointed at every use_scratch() layout switch) and NOT buf_rows_ (31 in
+    the few-token layout).
+  - Live binary md5 edbad595… (lineage: .pre-lp 3d536a17 -> .pre-wsp 9164a395
+    (LP) -> .pre-wsp2 3d6f865e (first tap build) -> live edbad595).
+  - Verified: smoke request -> one clean prefill segment + first live window
+    only (graph-replayed generation windows are NOT tapped — no file spam);
+    values genuine (std ~0.8, distinct rows); logprobs + responses unaffected.
+  - GOTCHAS: (1) boot slot-cache warm start re-runs the WHOLE cached context
+    through the trunk TWICE (two passes, duplicate pos0 ranges, later pass =
+    serving one) — ~3.7 GB of tap files per restart with a long session;
+    state/taps/ is gitignored — wipe between phases. (2) Each request's prompt
+    is a NEW sequence (pos0=0) — the session's long context lives in a slot
+    cache, only incremental chunks tap at high pos.
+- [x] TAP NEUTRALITY 2026-12-19 (state/neutral-check-taps/): 30 frozen problems,
+    taps ON: acc_equiv 0.900 = baseline 0.900, **equiv verdicts 30/30 identical
+    (zero flips)**, text-identical 4/30 (<= same-binary noise floor 6/30).
+    Taps are a pure observation layer. Committed engine patch: main.cpp (LP) +
+    qwen4.cpp/hpp (taps); user's engine.cpp WIP left untouched.
+- [ ] NEXT — direction extraction pilot: with taps + logprobs, run the Astra
+      matched-context pipeline on myself: TF reads over behavior-pair contexts
+      at tapped layers -> candidate directions -> writer localization (MoE
+      expert x intermediate-dim activation) -> dose-response via paired logprob
+      reads. First deliverable: a validated direction (or the honest finding
+      that no clean one exists at 4k-token math behavior).
 - [ ] Phase 3: read-only validation (read my own weights, predict behavior).
       NOTE: no second instance allowed. Ground-truth channel undecided — querying the
       LIVE server via curl from a shell may deadlock (engine busy with my turn) —

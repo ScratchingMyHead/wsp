@@ -2,6 +2,7 @@
 traces/
 state/spectra/
 state/spatial-stats.jsonl
+state/taps/
 
 # Build artifacts
 tools/c_roundtrip
