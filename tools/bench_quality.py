@@ -268,7 +268,9 @@ def main():
         with open(res_path) as f:
             for line in f:
                 try:
-                    done.add(json.loads(line)["id"])
+                    rec = json.loads(line)
+                    if "error" not in rec:      # errors are retried on a re-run
+                        done.add(rec["id"])
                 except Exception:
                     pass
     todo = [it for it in items if it["id"] not in done]

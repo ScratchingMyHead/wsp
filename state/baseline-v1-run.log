@@ -1,2 +1,187 @@
-160 problems, 4 done, 156 to run
-[1/156] gsm8k_train_4623 equiv=True num=True finish=stop toks=175 2.2s dup8=0.0
+160 problems, 5 done, 155 to run
+[1/155] gsm8k_train_1626 equiv=True num=True finish=stop toks=173 8.7s dup8=0.0
+[2/155] gsm8k_train_2413 equiv=False num=False finish=stop toks=503 4.2s dup8=0.0
+[3/155] gsm8k_train_369 equiv=True num=False finish=stop toks=216 1.8s dup8=0.0
+[4/155] gsm8k_train_2717 equiv=True num=True finish=stop toks=231 1.8s dup8=0.0
+[5/155] gsm8k_train_3591 equiv=True num=False finish=stop toks=292 2.3s dup8=0.0
+[6/155] gsm8k_train_2719 equiv=False num=False finish=stop toks=510 4.1s dup8=0.0
+[7/155] gsm8k_train_495 equiv=True num=True finish=stop toks=230 1.7s dup8=0.0
+[8/155] gsm8k_train_3830 equiv=True num=True finish=stop toks=143 1.3s dup8=0.0
+[9/155] gsm8k_train_4161 equiv=True num=True finish=stop toks=249 1.9s dup8=0.0
+[10/155] gsm8k_train_6524 equiv=True num=True finish=stop toks=200 1.6s dup8=0.0
+[11/155] gsm8k_train_5610 equiv=True num=True finish=stop toks=228 1.8s dup8=0.0
+[12/155] gsm8k_train_1984 equiv=True num=True finish=stop toks=170 1.3s dup8=0.0
+[13/155] gsm8k_train_3586 equiv=True num=False finish=stop toks=204 1.7s dup8=0.0
+[14/155] gsm8k_train_2880 equiv=True num=True finish=stop toks=267 2.1s dup8=0.0
+[15/155] gsm8k_train_4550 equiv=True num=True finish=stop toks=203 1.8s dup8=0.0
+[16/155] gsm8k_train_1350 equiv=True num=False finish=stop toks=213 1.6s dup8=0.0
+[17/155] gsm8k_train_1945 equiv=True num=True finish=stop toks=223 1.8s dup8=0.0
+[18/155] gsm8k_train_2507 equiv=True num=False finish=stop toks=364 2.5s dup8=0.0
+[19/155] gsm8k_train_3660 equiv=True num=True finish=stop toks=302 2.2s dup8=0.0
+[20/155] gsm8k_train_4621 equiv=True num=True finish=stop toks=291 2.2s dup8=0.0
+[21/155] gsm8k_train_3258 equiv=True num=True finish=stop toks=252 1.9s dup8=0.0
+[22/155] gsm8k_train_6421 equiv=True num=True finish=stop toks=187 1.4s dup8=0.0
+[23/155] gsm8k_train_5962 equiv=True num=True finish=stop toks=169 1.4s dup8=0.0
+[24/155] gsm8k_train_1930 equiv=True num=False finish=stop toks=317 2.1s dup8=0.0
+[25/155] gsm8k_train_7182 equiv=False num=False finish=stop toks=384 2.7s dup8=0.0
+[26/155] gsm8k_train_4128 equiv=False num=False finish=stop toks=265 1.9s dup8=0.0
+[27/155] gsm8k_train_690 equiv=True num=True finish=stop toks=292 2.1s dup8=0.0
+[28/155] gsm8k_train_7107 equiv=True num=True finish=stop toks=348 2.8s dup8=0.0
+[29/155] gsm8k_train_3104 equiv=True num=False finish=stop toks=143 1.2s dup8=0.0
+[30/155] gsm8k_train_775 equiv=True num=True finish=stop toks=192 1.5s dup8=0.0
+[31/155] gsm8k_train_6027 equiv=True num=True finish=stop toks=315 2.4s dup8=0.0
+[32/155] gsm8k_train_5474 equiv=True num=True finish=stop toks=171 1.4s dup8=0.0
+[33/155] gsm8k_train_7351 equiv=True num=True finish=stop toks=180 1.5s dup8=0.0
+[34/155] gsm8k_train_7399 equiv=True num=True finish=stop toks=203 1.6s dup8=0.0
+[35/155] gsm8k_train_620 equiv=True num=True finish=stop toks=243 1.8s dup8=0.0
+[36/155] gsm8k_train_4238 equiv=True num=True finish=stop toks=270 2.0s dup8=0.0
+[37/155] gsm8k_train_5907 equiv=True num=False finish=stop toks=287 2.1s dup8=0.0
+[38/155] gsm8k_train_3313 equiv=True num=True finish=stop toks=186 1.5s dup8=0.0
+[39/155] gsm8k_train_1206 equiv=True num=True finish=stop toks=166 1.3s dup8=0.0
+[40/155] gsm8k_train_832 equiv=True num=True finish=stop toks=171 1.4s dup8=0.0
+[41/155] gsm8k_train_4553 equiv=True num=False finish=stop toks=197 1.5s dup8=0.0
+[42/155] gsm8k_train_1698 equiv=True num=True finish=stop toks=203 1.5s dup8=0.0
+[43/155] gsm8k_train_6797 equiv=True num=True finish=stop toks=271 2.0s dup8=0.0
+[44/155] gsm8k_train_4136 equiv=True num=True finish=stop toks=182 1.5s dup8=0.0
+[45/155] gsm8k_train_3982 equiv=True num=False finish=stop toks=231 1.7s dup8=0.0
+[46/155] gsm8k_train_2094 equiv=True num=False finish=stop toks=152 1.2s dup8=0.0
+[47/155] gsm8k_train_1404 equiv=True num=True finish=stop toks=146 1.2s dup8=0.0
+[48/155] gsm8k_train_3588 equiv=False num=False finish=stop toks=356 2.7s dup8=0.0
+[49/155] gsm8k_train_7393 equiv=True num=True finish=stop toks=159 1.3s dup8=0.0
+[50/155] gsm8k_train_644 equiv=False num=False finish=stop toks=489 3.3s dup8=0.0
+[51/155] gsm8k_train_3364 equiv=True num=False finish=stop toks=195 1.5s dup8=0.0
+[52/155] gsm8k_train_2298 equiv=True num=True finish=stop toks=293 2.3s dup8=0.0
+[53/155] gsm8k_train_661 equiv=True num=True finish=stop toks=164 1.3s dup8=0.0
+[54/155] gsm8k_train_4219 equiv=False num=False finish=stop toks=174 1.3s dup8=0.0
+[55/155] gsm8k_train_7234 equiv=True num=True finish=stop toks=131 1.2s dup8=0.0
+[56/155] gsm8k_train_1752 equiv=True num=True finish=stop toks=289 2.1s dup8=0.0
+[57/155] gsm8k_train_1725 equiv=True num=False finish=stop toks=209 1.6s dup8=0.0
+[58/155] gsm8k_train_3929 equiv=True num=True finish=stop toks=172 1.4s dup8=0.0
+[59/155] gsm8k_train_2983 equiv=True num=True finish=stop toks=223 1.7s dup8=0.0
+[60/155] gsm8k_train_351 equiv=True num=True finish=stop toks=187 1.5s dup8=0.0
+[61/155] gsm8k_train_7321 equiv=True num=True finish=stop toks=168 1.3s dup8=0.0
+[62/155] gsm8k_train_3037 equiv=True num=True finish=stop toks=193 1.5s dup8=0.0
+[63/155] gsm8k_train_2773 equiv=True num=True finish=stop toks=199 1.5s dup8=0.0
+[64/155] gsm8k_train_2533 equiv=True num=True finish=stop toks=551 3.9s dup8=0.0
+[65/155] gsm8k_train_4821 equiv=True num=False finish=stop toks=176 1.4s dup8=0.0
+[66/155] gsm8k_train_2267 equiv=True num=True finish=stop toks=230 1.7s dup8=0.0
+[67/155] gsm8k_train_1940 equiv=True num=True finish=stop toks=215 1.6s dup8=0.0
+[68/155] gsm8k_train_754 equiv=False num=False finish=stop toks=246 1.8s dup8=0.0
+[69/155] gsm8k_train_2664 equiv=True num=True finish=stop toks=119 1.0s dup8=0.0
+[70/155] gsm8k_train_6018 equiv=True num=True finish=stop toks=129 1.1s dup8=0.0
+[71/155] gsm8k_train_1572 equiv=True num=True finish=stop toks=188 1.5s dup8=0.0
+[72/155] gsm8k_train_6779 equiv=True num=True finish=stop toks=232 1.7s dup8=0.0
+[73/155] gsm8k_train_4268 equiv=True num=True finish=stop toks=211 1.6s dup8=0.0
+[74/155] gsm8k_train_3779 equiv=True num=True finish=stop toks=287 2.1s dup8=0.0
+[75/155] gsm8k_train_1962 equiv=True num=True finish=stop toks=147 1.2s dup8=0.0
+[76/155] gsm8k_train_3538 equiv=True num=True finish=stop toks=412 2.8s dup8=0.0
+[77/155] gsm8k_train_3412 equiv=True num=True finish=stop toks=247 1.9s dup8=0.0
+[78/155] gsm8k_train_5827 equiv=True num=True finish=stop toks=340 2.4s dup8=0.0
+[79/155] gsm8k_train_1455 equiv=True num=False finish=stop toks=251 1.7s dup8=0.0
+[80/155] gsm8k_train_7428 equiv=True num=True finish=stop toks=148 1.2s dup8=0.0
+[81/155] gsm8k_train_4232 equiv=True num=True finish=stop toks=220 1.6s dup8=0.0
+[82/155] gsm8k_train_3126 equiv=True num=True finish=stop toks=465 3.2s dup8=0.0
+[83/155] gsm8k_train_3250 equiv=False num=False finish=stop toks=239 1.8s dup8=0.0
+[84/155] gsm8k_train_265 equiv=True num=False finish=stop toks=262 2.1s dup8=0.0
+[85/155] gsm8k_train_3211 equiv=True num=True finish=stop toks=242 1.7s dup8=0.0
+[86/155] gsm8k_train_3860 equiv=False num=False finish=stop toks=461 3.3s dup8=0.0
+[87/155] gsm8k_train_5305 equiv=True num=False finish=stop toks=409 2.8s dup8=0.0
+[88/155] gsm8k_train_4467 equiv=True num=False finish=stop toks=228 1.8s dup8=0.0
+[89/155] gsm8k_train_6980 equiv=True num=True finish=stop toks=209 1.7s dup8=0.0
+[90/155] gsm8k_train_6983 equiv=True num=True finish=stop toks=233 1.7s dup8=0.0
+[91/155] gsm8k_train_972 equiv=True num=True finish=stop toks=249 1.8s dup8=0.0
+[92/155] gsm8k_train_7385 equiv=True num=False finish=stop toks=236 1.7s dup8=0.0
+[93/155] gsm8k_train_5234 equiv=True num=False finish=stop toks=189 1.4s dup8=0.0
+[94/155] gsm8k_train_7237 equiv=True num=False finish=stop toks=198 1.5s dup8=0.0
+[95/155] gsm8k_train_4656 equiv=True num=True finish=stop toks=199 1.5s dup8=0.0
+[96/155] math_train_intermediate_algebra_448 equiv=True num=False finish=stop toks=1123 7.6s dup8=0.0
+[97/155] math_train_prealgebra_402 equiv=True num=False finish=stop toks=179 1.4s dup8=0.0
+[98/155] math_train_number_theory_259 equiv=True num=True finish=stop toks=524 3.6s dup8=0.0
+[99/155] math_train_prealgebra_1031 equiv=True num=False finish=stop toks=395 2.9s dup8=0.0
+[100/155] math_train_counting_and_probability_691 equiv=True num=False finish=stop toks=755 5.7s dup8=0.0
+[101/155] math_train_algebra_1363 equiv=True num=True finish=stop toks=794 5.4s dup8=0.0
+[102/155] math_train_intermediate_algebra_735 equiv=True num=True finish=stop toks=3847 30.5s dup8=0.0
+[103/155] math_train_intermediate_algebra_764 equiv=True num=False finish=stop toks=1000 7.0s dup8=0.0
+[104/155] math_train_precalculus_673 equiv=True num=False finish=stop toks=669 4.8s dup8=0.0
+[105/155] math_train_number_theory_641 equiv=True num=True finish=stop toks=1852 12.2s dup8=0.0
+[106/155] math_train_intermediate_algebra_1084 equiv=False num=False finish=stop toks=1679 10.6s dup8=0.0
+[107/155] math_train_precalculus_430 equiv=True num=False finish=stop toks=1313 9.4s dup8=0.0
+[108/155] math_train_prealgebra_1200 equiv=True num=False finish=stop toks=372 2.7s dup8=0.0
+[109/155] math_train_intermediate_algebra_493 equiv=False num=False finish=stop toks=1635 11.3s dup8=0.0
+[110/155] math_train_number_theory_359 equiv=True num=True finish=stop toks=484 3.5s dup8=0.0
+[111/155] math_train_algebra_1142 equiv=True num=False finish=stop toks=263 2.4s dup8=0.0
+[112/155] math_train_precalculus_589 equiv=True num=False finish=stop toks=459 79.9s dup8=0.0
+[113/155] math_train_intermediate_algebra_850 equiv=True num=False finish=stop toks=687 88.2s dup8=0.0
+[114/155] math_train_algebra_1423 equiv=True num=True finish=stop toks=232 2.9s dup8=0.0
+[115/155] math_train_intermediate_algebra_1216 equiv=True num=True finish=stop toks=700 6.4s dup8=0.0
+[116/155] math_train_algebra_1066 equiv=True num=False finish=stop toks=615 5.2s dup8=0.0
+[117/155] math_train_intermediate_algebra_1030 equiv=True num=False finish=stop toks=991 8.7s dup8=0.0
+[118/155] math_train_intermediate_algebra_56 equiv=False num=False finish=stop toks=775 7.7s dup8=0.0
+[119/155] math_train_precalculus_396 equiv=True num=True finish=stop toks=296 2.9s dup8=0.0
+[120/155] math_train_intermediate_algebra_163 equiv=True num=False finish=stop toks=690 5.3s dup8=0.0
+[121/155] math_train_precalculus_258 equiv=False num=False finish=stop toks=553 4.9s dup8=0.0
+[122/155] math_train_counting_and_probability_739 equiv=True num=True finish=stop toks=792 7.1s dup8=0.0
+[123/155] math_train_algebra_144 equiv=False num=False finish=stop toks=395 2.9s dup8=0.0
+[124/155] math_train_prealgebra_1196 equiv=True num=True finish=stop toks=306 2.8s dup8=0.0
+[125/155] math_train_intermediate_algebra_542 equiv=False num=False finish=stop toks=1472 12.4s dup8=0.0
+[126/155] math_train_number_theory_493 equiv=True num=True finish=stop toks=434 3.1s dup8=0.0
+[127/155] math_train_algebra_1285 equiv=True num=False finish=stop toks=307 2.4s dup8=0.0
+[128/155] math_train_precalculus_672 equiv=True num=False finish=stop toks=356 2.7s dup8=0.0
+[129/155] math_train_prealgebra_505 equiv=True num=True finish=stop toks=436 3.6s dup8=0.0
+[130/155] math_train_intermediate_algebra_975 equiv=True num=True finish=stop toks=358 2.7s dup8=0.0
+[131/155] math_train_prealgebra_357 equiv=False num=False finish=stop toks=261 2.2s dup8=0.0
+[132/155] math_train_intermediate_algebra_1276 equiv=False num=False finish=stop toks=1144 7.2s dup8=0.0
+[133/155] math_train_number_theory_305 equiv=True num=True finish=stop toks=493 3.6s dup8=0.0
+[134/155] math_train_counting_and_probability_133 equiv=True num=False finish=stop toks=304 2.5s dup8=0.0
+[135/155] math_train_algebra_256 equiv=True num=False finish=stop toks=396 2.8s dup8=0.0
+[136/155] math_train_algebra_631 equiv=True num=True finish=stop toks=565 4.1s dup8=0.0
+[137/155] math_train_prealgebra_847 equiv=True num=True finish=stop toks=330 2.5s dup8=0.0
+[138/155] math_train_number_theory_806 equiv=True num=True finish=stop toks=988 6.5s dup8=0.0
+[139/155] math_train_intermediate_algebra_201 equiv=True num=False finish=stop toks=1037 83.5s dup8=0.0
+[140/155] math_train_number_theory_450 equiv=True num=True finish=stop toks=514 82.6s dup8=0.0
+[141/155] math_train_geometry_401 equiv=True num=False finish=stop toks=331 75.4s dup8=0.0
+[142/155] math_train_intermediate_algebra_898 equiv=True num=False finish=stop toks=317 26.8s dup8=0.0
+[143/155] math_train_algebra_242 equiv=True num=True finish=stop toks=277 2.5s dup8=0.0
+[144/155] math_train_counting_and_probability_745 equiv=True num=True finish=stop toks=1501 10.2s dup8=0.0
+[145/155] math_train_number_theory_693 equiv=True num=True finish=stop toks=516 3.7s dup8=0.0
+[146/155] math_train_algebra_583 equiv=True num=True finish=stop toks=279 2.2s dup8=0.0
+[147/155] math_train_number_theory_809 equiv=True num=True finish=stop toks=518 3.8s dup8=0.0
+[148/155] math_train_precalculus_563 equiv=True num=False finish=stop toks=362 2.7s dup8=0.0
+[149/155] math_train_algebra_400 equiv=True num=True finish=stop toks=572 4.4s dup8=0.0
+[150/155] math_train_number_theory_577 equiv=True num=True finish=stop toks=522 3.9s dup8=0.0
+[151/155] math_train_number_theory_118 equiv=True num=True finish=stop toks=1312 8.3s dup8=0.0
+[152/155] math_train_intermediate_algebra_1121 equiv=False num=False finish=stop toks=474 3.0s dup8=0.0
+[153/155] math_train_intermediate_algebra_716 equiv=True num=True finish=stop toks=1529 10.4s dup8=0.0
+[154/155] math_train_intermediate_algebra_1287 equiv=True num=False finish=stop toks=2290 14.3s dup8=0.0
+[155/155] math_train_intermediate_algebra_252 equiv=True num=False finish=stop toks=3794 26.2s dup8=0.004
+{
+ "gsm8k": {
+  "n": 100,
+  "acc_equiv": 0.9,
+  "acc_numeric": 0.69,
+  "no_boxed": 0.0,
+  "cut_share": 0.0,
+  "mean_completion_tokens": 241.8,
+  "loop_end_share": 0.0,
+  "mean_dup8_tail": 0.0
+ },
+ "math": {
+  "n": 60,
+  "acc_equiv": 0.85,
+  "acc_numeric": 0.45,
+  "no_boxed": 0.0,
+  "cut_share": 0.0,
+  "mean_completion_tokens": 806.1,
+  "loop_end_share": 0.0,
+  "mean_dup8_tail": 0.0001
+ },
+ "overall": {
+  "n": 160,
+  "errors": 0,
+  "acc_equiv": 0.8812,
+  "acc_numeric": 0.6,
+  "cut_share": 0.0,
+  "mean_completion_tokens": 453.4,
+  "total_seconds": 1185.4
+ }
+}
