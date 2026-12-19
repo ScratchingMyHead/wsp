@@ -1,0 +1,52 @@
+30 problems, 0 done, 30 to run
+[1/30] gsm8k_train_2939 equiv=True num=True finish=stop toks=169 5.6s dup8=0.0
+[2/30] gsm8k_train_3222 equiv=True num=True finish=stop toks=261 2.9s dup8=0.0
+[3/30] gsm8k_train_6750 equiv=True num=True finish=stop toks=224 2.3s dup8=0.0
+[4/30] gsm8k_train_1127 equiv=True num=True finish=stop toks=281 2.8s dup8=0.0
+[5/30] gsm8k_train_4623 equiv=True num=True finish=stop toks=209 1.9s dup8=0.0
+[6/30] gsm8k_train_1626 equiv=True num=True finish=stop toks=173 1.5s dup8=0.0
+[7/30] gsm8k_train_2413 equiv=True num=True finish=stop toks=586 5.1s dup8=0.0
+[8/30] gsm8k_train_369 equiv=True num=False finish=stop toks=219 2.3s dup8=0.0
+[9/30] gsm8k_train_2717 equiv=True num=True finish=stop toks=231 1.9s dup8=0.0
+[10/30] gsm8k_train_3591 equiv=True num=False finish=stop toks=287 2.7s dup8=0.0
+[11/30] gsm8k_train_2719 equiv=False num=False finish=stop toks=2083 21.1s dup8=0.0554
+[12/30] gsm8k_train_495 equiv=True num=True finish=stop toks=230 2.0s dup8=0.0
+[13/30] gsm8k_train_3830 equiv=True num=True finish=stop toks=143 1.6s dup8=0.0
+[14/30] gsm8k_train_4161 equiv=True num=True finish=stop toks=249 2.0s dup8=0.0
+[15/30] gsm8k_train_6524 equiv=True num=True finish=stop toks=200 1.6s dup8=0.0
+[16/30] gsm8k_train_5610 equiv=True num=True finish=stop toks=228 1.8s dup8=0.0
+[17/30] gsm8k_train_1984 equiv=True num=True finish=stop toks=169 1.3s dup8=0.0
+[18/30] gsm8k_train_3586 equiv=True num=False finish=stop toks=204 1.6s dup8=0.0
+[19/30] gsm8k_train_2880 equiv=True num=True finish=stop toks=298 2.3s dup8=0.0
+[20/30] gsm8k_train_4550 equiv=True num=True finish=stop toks=187 1.6s dup8=0.0
+[21/30] gsm8k_train_1350 equiv=True num=False finish=stop toks=213 1.6s dup8=0.0
+[22/30] gsm8k_train_1945 equiv=True num=True finish=stop toks=224 1.8s dup8=0.0
+[23/30] gsm8k_train_2507 equiv=True num=False finish=stop toks=364 2.5s dup8=0.0
+[24/30] gsm8k_train_3660 equiv=True num=True finish=stop toks=302 2.2s dup8=0.0
+[25/30] gsm8k_train_4621 equiv=True num=True finish=stop toks=291 2.1s dup8=0.0
+[26/30] gsm8k_train_3258 equiv=True num=True finish=stop toks=250 1.8s dup8=0.0
+[27/30] gsm8k_train_6421 equiv=True num=True finish=stop toks=167 1.3s dup8=0.0
+[28/30] gsm8k_train_5962 equiv=True num=True finish=stop toks=143 1.2s dup8=0.0
+[29/30] gsm8k_train_1930 equiv=True num=False finish=stop toks=277 1.9s dup8=0.0
+[30/30] gsm8k_train_7182 equiv=False num=False finish=stop toks=416 2.9s dup8=0.0
+{
+ "gsm8k": {
+  "n": 30,
+  "acc_equiv": 0.9333,
+  "acc_numeric": 0.7333,
+  "no_boxed": 0.0,
+  "cut_share": 0.0,
+  "mean_completion_tokens": 309.3,
+  "loop_end_share": 0.0,
+  "mean_dup8_tail": 0.0018
+ },
+ "overall": {
+  "n": 30,
+  "errors": 0,
+  "acc_equiv": 0.9333,
+  "acc_numeric": 0.7333,
+  "cut_share": 0.0,
+  "mean_completion_tokens": 309.3,
+  "total_seconds": 85.2
+ }
+}

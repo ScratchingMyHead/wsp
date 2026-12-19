@@ -199,3 +199,19 @@ strata-poly: loaded in 51.7 s; 7234 of 10496 routed experts in VRAM (17.4 GiB), 
 strata-poly: ready for requests (context 262144); an engine that waits for one uses no CPU
 read-dbg: widen_stage 1.0 ms majflt+17 disk+0MiB
 read-dbg: inline turn il=1 504 ms majflt+36437 disk+151MiB
+[2026-12-19 13:09:34] detaching and re-executing
+[2026-12-19 13:09:34] PHASE START: restart requested (dry_run=0)
+[2026-12-19 13:09:34] PHASE FIND: server pids: 620322 
+[2026-12-19 13:09:34] sending TERM to pgids: 620322 and pids:620322
+[2026-12-19 13:09:39] port closed / processes gone after ~5s
+[2026-12-19 13:09:39] PHASE KILLED: server terminated, port 8080 free (extra ~0s)
+[2026-12-19 13:09:39] PHASE GPU: vram used=1MiB after ~0s
+[2026-12-19 13:09:39] relaunching inside tmux wsp-model:model
+[2026-12-19 13:09:40] PHASE LAUNCHED: run-image.sh started in tmux wsp-model:model
+[2026-12-19 13:10:41] PHASE UP: model serving on port 8080 after 62s
+[2026-12-19 13:10:41] server log tail:
+read-dbg: QSA GPU 3730 tok: score 2.2 ms/20  topk 1.6 ms/20  attend 46.5 ms/20  sum 50.4 ms
+read-dbg: read() 3730 tok in 1640 ms majflt+37804 disk+247MiB | staged 8 ms: pool=0 map=0 file=0 mirror=3006 rest=0
+read-dbg: read() moe: route_wait 915 ms, stage_wait 0 ms, cpu 0 ms | htod 7397 MiB in 6012 ups (4509 MiB/s over the read) | exp gpu=0 cpu=0 cache=926243 stage=267357 swap=0 ahead=0/0 defer=0 tail=0 tmac=0 | sel 0 ms, moe_total 0 ms
+strata serve: prompt 3731 tokens = 0 reused + 3731 read in 1782 ms (2093.6 tok/s), 1 generated in 1 ms (938.3 tok/s)
+strata-poly: session save terminal/strata-qwen4-ud-q6_k_xl.warm-start-877a20ade398af85.bin: the folder of the file: No such file or directory

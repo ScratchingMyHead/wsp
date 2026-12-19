@@ -151,23 +151,36 @@ weights, starting read-only validation, then real edits. Full plan in
   parse_gen logprobs=K, pick() computes the line, T-callback + RESUME path
   print it in one flush, reads_logits forced on for such requests.
   Build: cmake --build ~/polystrata/build-debug --target strata-poly (only
-  main.cpp recompiled). SWAP PLAN (after baseline finishes): backup
-  engine-poly-readdbg/strata-poly → .pre-lp, copy build-debug/strata-poly
-  over it, restart-model.sh, live-test logprobs=true, compare behavior.
+  main.cpp recompiled). SWAPPED IN 2026-12-19 (see below) — live-verified.
   NOT committed in polystrata repo yet (their WIP phase15 engine.cpp diff
   stays untouched; commit main.cpp after live verification).
-- [~] BASELINE RUNNING 2026-12-19 (user: benchmarks before any changes):
-  tools/bench_quality.py — Astra's mathqa scoring (ported, tools/
-  mathqa_port.py) + loop/dup8 pathology metrics; greedy temp 0, max_tokens
-  4096 (= Astra's dev protocol), thinking on (server default).
-  Suite: GSM8K-train 100 + MATH-train 60 (seed 20261219, ids in manifest),
-  AIME deferred. 160 problems, resumable (results.jsonl).
-  state/baseline-v1/: manifest.json (binary md5 + weights sha256 frozen),
-  results.jsonl, summary.json at end. Run log: state/baseline-v1-run.log.
-  UNCONTENDED speed ~80 tok/s → expect ~30-90 min. Assistant is SLOW while
-  it runs (requests serialize behind it) — by design; kill/restart is safe
-  (resume). After it: swap engine binary, restart, re-run a frozen 30-problem
-  subset to verify the engine change is behavior-neutral, THEN Phase 3.
+- [x] ENGINE SWAP DONE 2026-12-19 ~13:10: new binary (md5 9164a395…) live
+  via restart-model.sh; old preserved as engine-poly-readdbg/strata-poly.pre-lp
+  (3d536a17…). LOGPROBS VERIFIED LIVE: logprobs=true returns OpenAI entries
+  (token/logprob/bytes/top_logprobs) incl. reasoning_content tokens.
+- [x] NEUTRALITY VERIFIED 2026-12-19: 30-problem frozen re-run vs baseline —
+  VERDICT behavior-neutral. run1↔run2 SAME-binary text-identical 6/30 <
+  baseline↔new 10/30: engine greedy outputs are NOT bitwise reproducible
+  across runs (batch-shape FP accumulation, draft-policy learning state,
+  cache warmth) — old-vs-new diffs sit at that noise floor. acc on the 30:
+  baseline 0.900 / new 0.933 / new-run2 0.967 (binomial noise, n=30).
+  METHODOLOGY (binding for later A/Bs): single-run text diffs meaningless;
+  compare statistically (≥100 problems) or via paired logprob reads.
+- [x] BASELINE v1 FROZEN (state/baseline-v1/): GSM8K 0.90, MATH 0.85,
+  overall 0.881, 0 errors/cuts/loops, dup8 ~0 → NO exp8-style pathology
+  at 4096 tokens on math. (Scope limit: 4k budget, mixed-difficulty math;
+  AIME/32k stress test not yet run.)
+- [x] SPATIAL STATS SWEEP DONE: 912 tensors, no dead tensors (std<1e-4:
+  none); experts uniform (std 0.026-0.032 all 41 blocks); per_layer_token_embd
+  std 0.246 ≫ token_embd 0.012 (PLE table, big scale — understand before
+  touching shard 2). state/spatial-stats.jsonl (gitignored, regenerable).
+- [ ] NEXT — WSP target decision (user): diagnosis found no loop pathology
+      to fix. Options: (a) stress-test harder/longer (AIME, 32k budget) to
+      see if a pathology exists at all; (b) instillation of capability
+      (the project's stated goal) rather than defect-fixing; (c) conclude
+      no edit needed. Also still pending: hidden-state taps (needs engine
+      design work on the now-proven-neutral binary) if a directional edit
+      is ever wanted.
 - [ ] Phase 3: read-only validation (read my own weights, predict behavior).
       NOTE: no second instance allowed. Ground-truth channel undecided — querying the
       LIVE server via curl from a shell may deadlock (engine busy with my turn) —
