@@ -232,6 +232,8 @@ def main():
                                              "split_half": accs}
 
     os.makedirs(args.out, exist_ok=True)
+    for tag in ("full", "lastk"):
+        np.save(os.path.join(args.out, f"direction-{tag}.npy"), dirs[tag])
     out_path = os.path.join(args.out, "direction-report.json")
     with open(out_path, "w") as f:
         json.dump(report, f, indent=2)
