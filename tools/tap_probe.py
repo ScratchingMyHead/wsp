@@ -35,7 +35,7 @@ import mathqa_port as mq  # noqa: E402
 PRACTICE = os.path.join(WSP, "traces/lm_understand-logs/exp8_math/practice")
 SUITES = {"gsm8k": "gsm8k_train.jsonl", "math": "math_train.jsonl"}
 URL = "http://127.0.0.1:8080/v1/chat/completions"
-TAPS = Path(WSP) / "state/taps"
+TAPS = Path(os.environ.get("STRATA_WSP_TAP_DIR") or (Path(WSP) / "state/taps"))
 USAGE_OFFSET = 4   # usage.prompt_tokens - engine rows (measured: 249->245, 256->252, 259->255)
 
 

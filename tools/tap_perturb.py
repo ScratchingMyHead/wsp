@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WSP = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import mathqa_port as mq  # noqa: E402
-from tap_probe import tf_read  # noqa: E402  (reuses attribution logic)
+from tap_probe import tf_read, TAPS  # noqa: E402  (reuses attribution logic + tap dir)
 
 BASELINE = os.path.join(WSP, "state/baseline-v1/results.jsonl")
 
@@ -124,6 +124,7 @@ def main():
                 segs, rows = tf_read(rec[kind]["text"], prefix, log)
                 rec[kind]["segs"] = segs
                 rec[kind]["engine_rows"] = rows
+                rec[kind]["tap_dir"] = str(TAPS)
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             f.flush()
             built += 1

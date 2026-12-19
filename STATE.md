@@ -282,9 +282,31 @@ weights, starting read-only validation, then real edits. Full plan in
      tapped (mid/late); FP/SSM non-determinism floor (repro test: median cos
      ~0.99, outlier rows to ~0.25) is above the layer16 signal norm — sign
      consistency survives it, but per-row reads are noisy.
-   - NEXT: writer localization (which weight tensors the direction writes
-     through — per-expert/per-stream activation reads = more engine work)
-     -> dose-response (steer weights along u, watch behavior move).
+   - DEPTH-SCAN VERDICT 2026-12-19 (16 taps at layers
+     [0,3,6,9,12,15,16,18,21,24,27,30,32,33,36,39], fresh dir state/taps-depth,
+     40/40 pairs re-read via tools/tap_reread.py, artifacts state/probe-perturb/
+     depth/): signal is CONCENTRATED, not diffuse — writer sits at L15-L18.
+     * in-sample sign acc (full-mean readout): tap5/L15 0.925, tap6/L16 0.950,
+       tap7/L18 0.950; falls through L21-L36 (0.75-0.825), rises again at
+       L39 0.90 (readout, not writer — see control below).
+     * matched split-half OOS peaks at the same taps: full L15 [0.85,1.0],
+       L16 [0.9,1.0], L18 [0.95,0.95]; lastk L16 [0.9,0.85], L18 [0.85,0.8].
+     * mismatched-pair control stays near chance at L15-L18 (full SH
+       0.15-0.4) but CLIMBS in mid/late layers (0.45-0.6) and is highest at
+       L39 (lastk SH [0.6,0.6]) -> L39's matched signal is NOT cleanly
+       separated from control; treat L39 as downstream readout, not writer.
+     * direction norm grows ~monotonically with depth (full: L16 0.025 ->
+       L32 0.544 -> L39 1.32) — consistent with u being written early and
+       accumulated/amplified downstream.
+     * L16/L32 depth directions match the frozen pilot .npy vectors at cos
+       ~0.98 -> the 16-tap re-read reproduces the pilot measurement.
+     * target for surgery: L16 and L18 (both readouts strong, controls
+       clean); L15 strong too (same GDN block family); QSA full-attn layer
+       L3 is NOT involved (0.7-0.75 from tap0, chance-level).
+   - NEXT: sublayer localization at L15/16/18 (post-attn/GDN vs post-MoE
+     taps in qwen4.cpp block-end, NO per-expert taps — disk) to name the
+     writing matrices -> dose-response (steer weights along u, watch
+     behavior move).
 - [ ] Phase 3: read-only validation (read my own weights, predict behavior).
       NOTE: no second instance allowed. Ground-truth channel undecided — querying the
       LIVE server via curl from a shell may deadlock (engine busy with my turn) —

@@ -1,0 +1,122 @@
+[16:35:50] tap_dir=/home/rj/su/wsp/state/taps-depth pairs=40 already_done=0
+[16:35:51]     tf-read: 1.0s prompt_tokens=274 engine_rows=270 segs=['tap-389-pos0-n270.bin'] (all new: 3 files)
+[16:35:52]     tf-read: 0.4s prompt_tokens=274 engine_rows=270 segs=['tap-391-pos0-n270.bin'] (all new: 2 files)
+[16:35:52] [1/40] gsm8k_train_3313 (gsm8k) correct=270rw wrong=270rw
+[16:35:52]     tf-read: 0.7s prompt_tokens=585 engine_rows=581 segs=['tap-393-pos0-n581.bin'] (all new: 2 files)
+[16:35:53]     tf-read: 0.5s prompt_tokens=585 engine_rows=581 segs=['tap-395-pos0-n581.bin'] (all new: 2 files)
+[16:35:53] [2/40] math_train_number_theory_450 (math) correct=581rw wrong=581rw
+[16:36:01]     tf-read: 8.2s prompt_tokens=1980 engine_rows=1976 segs=['tap-442-pos0-n1024.bin', 'tap-443-pos1024-n952.bin'] (all new: 48 files)
+[16:36:09]     tf-read: 8.2s prompt_tokens=1980 engine_rows=1976 segs=['tap-490-pos0-n1024.bin', 'tap-491-pos1024-n952.bin'] (all new: 48 files)
+[16:36:09] [3/40] math_train_number_theory_641 (math) correct=1976rw wrong=1976rw
+[16:36:10]     tf-read: 0.4s prompt_tokens=283 engine_rows=279 segs=['tap-493-pos0-n279.bin'] (all new: 2 files)
+[16:36:10]     tf-read: 0.4s prompt_tokens=283 engine_rows=279 segs=['tap-495-pos0-n279.bin'] (all new: 2 files)
+[16:36:10] [4/40] gsm8k_train_3586 (gsm8k) correct=279rw wrong=279rw
+[16:36:11]     tf-read: 0.5s prompt_tokens=332 engine_rows=328 segs=['tap-497-pos0-n328.bin'] (all new: 2 files)
+[16:36:11]     tf-read: 0.4s prompt_tokens=332 engine_rows=328 segs=['tap-499-pos0-n328.bin'] (all new: 2 files)
+[16:36:11] [5/40] gsm8k_train_1572 (gsm8k) correct=328rw wrong=328rw
+[16:36:12]     tf-read: 0.6s prompt_tokens=598 engine_rows=594 segs=['tap-501-pos0-n594.bin'] (all new: 2 files)
+[16:36:12]     tf-read: 0.7s prompt_tokens=603 engine_rows=599 segs=['tap-503-pos0-n599.bin'] (all new: 2 files)
+[16:36:12] [6/40] math_train_number_theory_305 (math) correct=594rw wrong=599rw
+[16:36:14]     tf-read: 2.0s prompt_tokens=376 engine_rows=372 segs=['tap-505-pos0-n372.bin'] (all new: 2 files)
+[16:36:15]     tf-read: 0.6s prompt_tokens=381 engine_rows=377 segs=['tap-507-pos0-n377.bin'] (all new: 2 files)
+[16:36:15] [7/40] gsm8k_train_265 (gsm8k) correct=372rw wrong=377rw
+[16:36:16]     tf-read: 0.6s prompt_tokens=444 engine_rows=440 segs=['tap-509-pos0-n440.bin'] (all new: 2 files)
+[16:36:16]     tf-read: 0.5s prompt_tokens=441 engine_rows=437 segs=['tap-511-pos0-n437.bin'] (all new: 2 files)
+[16:36:16] [8/40] gsm8k_train_5827 (gsm8k) correct=440rw wrong=437rw
+[16:36:17]     tf-read: 0.8s prompt_tokens=960 engine_rows=956 segs=['tap-513-pos0-n956.bin'] (all new: 2 files)
+[16:36:18]     tf-read: 0.8s prompt_tokens=966 engine_rows=962 segs=['tap-515-pos0-n962.bin'] (all new: 2 files)
+[16:36:18] [9/40] math_train_counting_and_probability_739 (math) correct=956rw wrong=962rw
+[16:36:21]     tf-read: 3.2s prompt_tokens=679 engine_rows=675 segs=['tap-517-pos0-n675.bin'] (all new: 2 files)
+[16:36:22]     tf-read: 0.7s prompt_tokens=679 engine_rows=675 segs=['tap-519-pos0-n675.bin'] (all new: 2 files)
+[16:36:22] [10/40] gsm8k_train_2533 (gsm8k) correct=675rw wrong=675rw
+[16:36:22]     tf-read: 0.6s prompt_tokens=395 engine_rows=391 segs=['tap-521-pos0-n391.bin'] (all new: 2 files)
+[16:36:23]     tf-read: 0.7s prompt_tokens=386 engine_rows=382 segs=['tap-523-pos0-n382.bin'] (all new: 2 files)
+[16:36:23] [11/40] math_train_prealgebra_847 (math) correct=391rw wrong=382rw
+[16:36:24]     tf-read: 1.4s prompt_tokens=312 engine_rows=308 segs=['tap-525-pos0-n308.bin'] (all new: 2 files)
+[16:36:25]     tf-read: 0.6s prompt_tokens=312 engine_rows=308 segs=['tap-527-pos0-n308.bin'] (all new: 2 files)
+[16:36:25] [12/40] gsm8k_train_6750 (gsm8k) correct=308rw wrong=308rw
+[16:36:26]     tf-read: 1.2s prompt_tokens=339 engine_rows=335 segs=['tap-529-pos0-n335.bin'] (all new: 2 files)
+[16:36:27]     tf-read: 0.5s prompt_tokens=339 engine_rows=335 segs=['tap-531-pos0-n335.bin'] (all new: 2 files)
+[16:36:27] [13/40] gsm8k_train_7385 (gsm8k) correct=335rw wrong=335rw
+[16:36:27]     tf-read: 0.5s prompt_tokens=195 engine_rows=191 segs=['tap-533-pos0-n191.bin'] (all new: 2 files)
+[16:36:27]     tf-read: 0.3s prompt_tokens=195 engine_rows=191 segs=['tap-535-pos0-n191.bin'] (all new: 2 files)
+[16:36:27] [14/40] gsm8k_train_2664 (gsm8k) correct=191rw wrong=191rw
+[16:36:28]     tf-read: 0.4s prompt_tokens=264 engine_rows=260 segs=['tap-537-pos0-n260.bin'] (all new: 2 files)
+[16:36:28]     tf-read: 0.4s prompt_tokens=264 engine_rows=260 segs=['tap-539-pos0-n260.bin'] (all new: 2 files)
+[16:36:28] [15/40] gsm8k_train_3929 (gsm8k) correct=260rw wrong=260rw
+[16:36:29]     tf-read: 0.5s prompt_tokens=399 engine_rows=395 segs=['tap-541-pos0-n395.bin'] (all new: 2 files)
+[16:36:29]     tf-read: 0.5s prompt_tokens=399 engine_rows=395 segs=['tap-543-pos0-n395.bin'] (all new: 2 files)
+[16:36:29] [16/40] gsm8k_train_5907 (gsm8k) correct=395rw wrong=395rw
+[16:36:30]     tf-read: 0.5s prompt_tokens=384 engine_rows=380 segs=['tap-545-pos0-n380.bin'] (all new: 2 files)
+[16:36:30]     tf-read: 0.4s prompt_tokens=384 engine_rows=380 segs=['tap-547-pos0-n380.bin'] (all new: 2 files)
+[16:36:30] [17/40] gsm8k_train_6980 (gsm8k) correct=380rw wrong=380rw
+[16:36:31]     tf-read: 1.0s prompt_tokens=400 engine_rows=396 segs=['tap-549-pos0-n396.bin'] (all new: 2 files)
+[16:36:32]     tf-read: 0.5s prompt_tokens=394 engine_rows=390 segs=['tap-551-pos0-n390.bin'] (all new: 2 files)
+[16:36:32] [18/40] gsm8k_train_6027 (gsm8k) correct=396rw wrong=390rw
+[16:36:32]     tf-read: 0.4s prompt_tokens=266 engine_rows=262 segs=['tap-553-pos0-n262.bin'] (all new: 2 files)
+[16:36:32]     tf-read: 0.5s prompt_tokens=266 engine_rows=262 segs=['tap-555-pos0-n262.bin'] (all new: 2 files)
+[16:36:32] [19/40] gsm8k_train_5474 (gsm8k) correct=262rw wrong=262rw
+[16:36:34]     tf-read: 1.3s prompt_tokens=277 engine_rows=273 segs=['tap-557-pos0-n273.bin'] (all new: 2 files)
+[16:36:34]     tf-read: 0.4s prompt_tokens=277 engine_rows=273 segs=['tap-559-pos0-n273.bin'] (all new: 2 files)
+[16:36:34] [20/40] gsm8k_train_3037 (gsm8k) correct=273rw wrong=273rw
+[16:36:35]     tf-read: 0.4s prompt_tokens=291 engine_rows=287 segs=['tap-561-pos0-n287.bin'] (all new: 2 files)
+[16:36:35]     tf-read: 0.4s prompt_tokens=291 engine_rows=287 segs=['tap-563-pos0-n287.bin'] (all new: 2 files)
+[16:36:35] [21/40] gsm8k_train_1940 (gsm8k) correct=287rw wrong=287rw
+[16:36:47]     tf-read: 12.5s prompt_tokens=1085 engine_rows=1081 segs=['tap-610-pos0-n1024.bin', 'tap-611-pos1024-n57.bin'] (all new: 48 files)
+[16:37:07]     tf-read: 19.2s prompt_tokens=1078 engine_rows=1074 segs=['tap-658-pos0-n1024.bin', 'tap-659-pos1024-n50.bin'] (all new: 48 files)
+[16:37:07] [22/40] math_train_algebra_400 (math) correct=1081rw wrong=1074rw
+[16:37:08]     tf-read: 1.3s prompt_tokens=293 engine_rows=289 segs=['tap-661-pos0-n289.bin'] (all new: 2 files)
+[16:37:08]     tf-read: 0.5s prompt_tokens=296 engine_rows=292 segs=['tap-663-pos0-n292.bin'] (all new: 2 files)
+[16:37:08] [23/40] gsm8k_train_7237 (gsm8k) correct=289rw wrong=292rw
+[16:37:10]     tf-read: 1.8s prompt_tokens=333 engine_rows=329 segs=['tap-665-pos0-n329.bin'] (all new: 2 files)
+[16:37:11]     tf-read: 0.9s prompt_tokens=333 engine_rows=329 segs=['tap-667-pos0-n329.bin'] (all new: 2 files)
+[16:37:11] [24/40] gsm8k_train_620 (gsm8k) correct=329rw wrong=329rw
+[16:37:12]     tf-read: 0.6s prompt_tokens=297 engine_rows=293 segs=['tap-669-pos0-n293.bin'] (all new: 2 files)
+[16:37:13]     tf-read: 0.7s prompt_tokens=297 engine_rows=293 segs=['tap-671-pos0-n293.bin'] (all new: 2 files)
+[16:37:13] [25/40] gsm8k_train_6421 (gsm8k) correct=293rw wrong=293rw
+[16:37:14]     tf-read: 1.0s prompt_tokens=251 engine_rows=247 segs=['tap-673-pos0-n247.bin'] (all new: 2 files)
+[16:37:14]     tf-read: 0.7s prompt_tokens=251 engine_rows=247 segs=['tap-675-pos0-n247.bin'] (all new: 2 files)
+[16:37:14] [26/40] gsm8k_train_1626 (gsm8k) correct=247rw wrong=247rw
+[16:37:16]     tf-read: 1.3s prompt_tokens=246 engine_rows=242 segs=['tap-677-pos0-n242.bin'] (all new: 2 files)
+[16:37:16]     tf-read: 0.6s prompt_tokens=246 engine_rows=242 segs=['tap-679-pos0-n242.bin'] (all new: 2 files)
+[16:37:16] [27/40] gsm8k_train_2094 (gsm8k) correct=242rw wrong=242rw
+[16:37:18]     tf-read: 2.0s prompt_tokens=358 engine_rows=354 segs=['tap-681-pos0-n354.bin'] (all new: 2 files)
+[16:37:19]     tf-read: 0.7s prompt_tokens=358 engine_rows=354 segs=['tap-683-pos0-n354.bin'] (all new: 2 files)
+[16:37:19] [28/40] gsm8k_train_3258 (gsm8k) correct=354rw wrong=354rw
+[16:38:13]     tf-read: 54.5s prompt_tokens=3990 engine_rows=3986 segs=['tap-760-pos0-n1024.bin', 'tap-761-pos1024-n1024.bin', 'tap-762-pos2048-n1024.bin', 'tap-763-pos3072-n914.bin'] (all new: 80 files)
+[16:39:59]     tf-read: 105.3s prompt_tokens=3990 engine_rows=3986 segs=['tap-840-pos0-n1024.bin', 'tap-841-pos1024-n1024.bin', 'tap-842-pos2048-n1024.bin', 'tap-843-pos3072-n914.bin'] (all new: 80 files)
+[16:39:59] [29/40] math_train_intermediate_algebra_735 (math) correct=3986rw wrong=3986rw
+[16:40:02]     tf-read: 2.9s prompt_tokens=322 engine_rows=318 segs=['tap-845-pos0-n318.bin'] (all new: 2 files)
+[16:40:02]     tf-read: 0.7s prompt_tokens=322 engine_rows=318 segs=['tap-847-pos0-n318.bin'] (all new: 2 files)
+[16:40:02] [30/40] gsm8k_train_6983 (gsm8k) correct=318rw wrong=318rw
+[16:40:37]     tf-read: 35.1s prompt_tokens=1421 engine_rows=1417 segs=['tap-894-pos0-n1024.bin', 'tap-895-pos1024-n393.bin'] (all new: 48 files)
+[16:40:56]     tf-read: 18.9s prompt_tokens=1421 engine_rows=1417 segs=['tap-942-pos0-n1024.bin', 'tap-943-pos1024-n393.bin'] (all new: 48 files)
+[16:40:56] [31/40] math_train_number_theory_118 (math) correct=1417rw wrong=1417rw
+[16:40:58]     tf-read: 2.2s prompt_tokens=339 engine_rows=335 segs=['tap-945-pos0-n335.bin'] (all new: 2 files)
+[16:40:59]     tf-read: 0.7s prompt_tokens=339 engine_rows=335 segs=['tap-947-pos0-n335.bin'] (all new: 2 files)
+[16:40:59] [32/40] gsm8k_train_2983 (gsm8k) correct=335rw wrong=335rw
+[16:41:01]     tf-read: 1.8s prompt_tokens=392 engine_rows=388 segs=['tap-949-pos0-n388.bin'] (all new: 2 files)
+[16:41:01]     tf-read: 0.6s prompt_tokens=392 engine_rows=388 segs=['tap-951-pos0-n388.bin'] (all new: 2 files)
+[16:41:01] [33/40] gsm8k_train_3779 (gsm8k) correct=388rw wrong=388rw
+[16:41:04]     tf-read: 2.5s prompt_tokens=782 engine_rows=778 segs=['tap-953-pos0-n778.bin'] (all new: 2 files)
+[16:41:05]     tf-read: 0.7s prompt_tokens=787 engine_rows=783 segs=['tap-955-pos0-n783.bin'] (all new: 2 files)
+[16:41:05] [34/40] math_train_intermediate_algebra_163 (math) correct=778rw wrong=783rw
+[16:41:06]     tf-read: 1.4s prompt_tokens=582 engine_rows=578 segs=['tap-957-pos0-n578.bin'] (all new: 2 files)
+[16:41:07]     tf-read: 0.7s prompt_tokens=582 engine_rows=578 segs=['tap-959-pos0-n578.bin'] (all new: 2 files)
+[16:41:07] [35/40] math_train_number_theory_693 (math) correct=578rw wrong=578rw
+[16:41:08]     tf-read: 1.0s prompt_tokens=339 engine_rows=335 segs=['tap-961-pos0-n335.bin'] (all new: 2 files)
+[16:41:08]     tf-read: 0.4s prompt_tokens=339 engine_rows=335 segs=['tap-963-pos0-n335.bin'] (all new: 2 files)
+[16:41:08] [36/40] gsm8k_train_972 (gsm8k) correct=335rw wrong=335rw
+[16:41:09]     tf-read: 0.4s prompt_tokens=293 engine_rows=289 segs=['tap-965-pos0-n289.bin'] (all new: 2 files)
+[16:41:09]     tf-read: 0.4s prompt_tokens=293 engine_rows=289 segs=['tap-967-pos0-n289.bin'] (all new: 2 files)
+[16:41:09] [37/40] gsm8k_train_1725 (gsm8k) correct=289rw wrong=289rw
+[16:41:10]     tf-read: 0.6s prompt_tokens=603 engine_rows=599 segs=['tap-969-pos0-n599.bin'] (all new: 2 files)
+[16:41:10]     tf-read: 0.6s prompt_tokens=603 engine_rows=599 segs=['tap-971-pos0-n599.bin'] (all new: 2 files)
+[16:41:10] [38/40] gsm8k_train_3126 (gsm8k) correct=599rw wrong=599rw
+[16:41:11]     tf-read: 0.5s prompt_tokens=379 engine_rows=375 segs=['tap-973-pos0-n375.bin'] (all new: 2 files)
+[16:41:11]     tf-read: 0.5s prompt_tokens=379 engine_rows=375 segs=['tap-975-pos0-n375.bin'] (all new: 2 files)
+[16:41:11] [39/40] gsm8k_train_4621 (gsm8k) correct=375rw wrong=375rw
+[16:41:12]     tf-read: 0.5s prompt_tokens=399 engine_rows=395 segs=['tap-977-pos0-n395.bin'] (all new: 2 files)
+[16:41:12]     tf-read: 0.5s prompt_tokens=399 engine_rows=395 segs=['tap-979-pos0-n395.bin'] (all new: 2 files)
+[16:41:12] [40/40] gsm8k_train_3660 (gsm8k) correct=395rw wrong=395rw
+[16:41:12] done

@@ -3,6 +3,7 @@ traces/
 state/spectra/
 state/spatial-stats.jsonl
 state/taps/
+state/taps-depth/
 
 # Build artifacts
 tools/c_roundtrip
